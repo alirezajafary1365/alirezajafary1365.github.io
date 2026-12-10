@@ -1544,7 +1544,11 @@ window.__gv2=()=>({inst:Object.fromEntries(Object.entries(I).map(([k,v])=>[k,{va
         function fitOne(b) {
           b.style.fontSize = MAX + "px";
           var cw = b.clientWidth, sw = b.scrollWidth;
-          if (cw && sw > cw) b.style.fontSize = Math.max(MIN, Math.floor((MAX * cw) / sw * 10) / 10) + "px";
+          if (cw && sw > cw) {
+            var fs = Math.max(MIN, Math.floor((MAX * cw) / sw * 0.97 * 10) / 10);
+            b.style.fontSize = fs + "px";
+            for (var k = 0; k < 8 && fs > MIN && b.scrollWidth > b.clientWidth; k++) { fs = Math.max(MIN, fs - 0.5); b.style.fontSize = fs + "px"; }
+          }
         }
         function fitAll() { raf = 0; var bigs = hero.querySelectorAll(".x-big"); for (var i = 0; i < bigs.length; i++) fitOne(bigs[i]); }
         function later() { if (!raf) raf = requestAnimationFrame(fitAll); }
@@ -1556,6 +1560,9 @@ window.__gv2=()=>({inst:Object.fromEntries(Object.entries(I).map(([k,v])=>[k,{va
         ready.then(function () { requestAnimationFrame(later); });
         if (window.ResizeObserver) new ResizeObserver(function () { var w = hero.clientWidth; if (w !== lastW) { lastW = w; later(); } }).observe(hero);
         else window.addEventListener("resize", later);
+        /* refit after theme changes and on any price text change */
+        new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+        new MutationObserver(function (m) { for (var i = 0; i < m.length; i++) { var t = m[i].target.nodeType === 3 ? m[i].target.parentElement : m[i].target; var bb = t && t.closest && t.closest(".x-big"); if (bb) window.xFitPrice(bb); } }).observe(hero, { childList: true, characterData: true, subtree: true });
       })();
     </script>
     <script>
