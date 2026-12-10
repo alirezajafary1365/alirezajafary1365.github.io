@@ -6,6 +6,20 @@
     <title>رادار طلا و دلار</title>
     <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1d1d1f" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      /* Theme before first paint: "light" or "dark" from the toggle wins over the system; "auto" (or nothing) follows it. */
+      (function () {
+        try {
+          var t = localStorage.getItem("hark-theme"), r = document.documentElement;
+          if (t === "light" || t === "dark") {
+            r.setAttribute("data-theme", t);
+            var c = t === "dark" ? "#1d1d1f" : "#f5f5f7", m = document.querySelectorAll('meta[name="theme-color"]');
+            for (var i = 0; i < m.length; i++) m[i].setAttribute("content", c);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="رادار طلا" />
@@ -234,7 +248,7 @@
       .x-big { font-size: 28px; }
       .x-hspark { position: relative; width: 100%; height: 56px; }
       .x-spark { width: 100%; }
-      .x-hspark canvas, .x-spark canvas, .chart__canvas canvas { display: block; width: 100% !important; max-width: 100%; height: 100% !important; }
+      .x-hspark canvas, .x-spark canvas, .chart__canvas canvas { display: block; max-width: 100%; }
       .chart__canvas { width: 100%; min-width: 0; overflow: hidden; }
       .x-src { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; white-space: normal; overflow: visible; text-overflow: clip; min-width: 0; }
       .x-src > .x-num { flex: none; }
@@ -258,6 +272,47 @@
       .x-flags:empty { display: none; }
       .x-row .x-flags { grid-column: 1 / -1; }
       .x-signal.is-frozen { --x-c: var(--fill-system-orange); }
+
+      /* v9 theme: literal token values, so the manual toggle wins over the system theme in every browser
+         (including ones without light-dark()), and "only" stops the browser's forced darkening of a light page. */
+      :root { --text-primary: #1d1d1f; --text-secondary: #636366; --text-tertiary: #1d1d1f4d; --text-primary-on: #f5f5f7; --text-secondary-on: #aeaeb2; --fill-primary: #1d1d1f; --fill-primary-on: #f5f5f7; --fill-secondary: #1d1d1f80; --fill-tertiary: #e8e8ea; --fill-segment: #3a3a3c; --fill-system-red: #da2f35; --transparent-primary: #1d1d1f4d; --stroke-primary: #1d1d1f24; --stroke-secondary: #1d1d1f12; --stroke-primary-on: #f5f5f71a; --stroke-composer: #f5f5f780; --hover-wash: #1d1d1f0d; --hover-wash-primary-on: #f9f9fa26; --mat-regular: rgb(255 255 255 / 0.56); --mat-thin: rgb(255 255 255 / 0.22); --mat-agent: rgb(255 255 255 / 0.84); --chart-ink: #1d1d1f; --chart-ink-2: #1d1d1f80; --chart-ink-3: #1d1d1f4d; --chart-reference: #1d1d1f24; --chart-grid: #1d1d1f12; --chart-good: #607868; --chart-bad: #9c635e; --chart-1: #b1bcd2; --chart-2: #607868; --chart-3: #dbb691; --chart-4: #a79fb8; --chart-5: #d9c489; --chart-6: #7e9c9b; --chart-7: #c9a3a8; --x-up: #00703f; --x-down: #b3261e; }
+      @media (prefers-color-scheme: dark) {
+        html:root:not([data-theme="light"]) { color-scheme: dark; --text-primary: #f5f5f7; --text-secondary: #a1a1a6; --text-tertiary: #f5f5f74d; --text-primary-on: #1d1d1f; --text-secondary-on: #5c5c60; --fill-primary: #f5f5f7; --fill-primary-on: #1d1d1f; --fill-secondary: #f5f5f780; --fill-tertiary: #2a2a2d; --fill-segment: #e2e2e4; --fill-system-red: #f1555b; --transparent-primary: #f5f5f74d; --stroke-primary: #f5f5f724; --stroke-secondary: #f5f5f712; --stroke-primary-on: #1d1d1f1a; --stroke-composer: #1d1d1f80; --hover-wash: #f5f5f70d; --hover-wash-primary-on: #1d1d1f14; --mat-regular: rgb(29 29 31 / 0.55); --mat-thin: rgb(29 29 31 / 0.4); --mat-agent: rgb(29 29 31 / 0.66); --chart-ink: #f5f5f7; --chart-ink-2: #f5f5f780; --chart-ink-3: #f5f5f74d; --chart-reference: #f5f5f724; --chart-grid: #f5f5f712; --chart-good: #8fa898; --chart-bad: #b97f7a; --chart-1: #c3ccdd; --chart-2: #8fa898; --chart-3: #e2c39f; --chart-4: #b9b2c9; --chart-5: #e2d09e; --chart-6: #96b3b2; --chart-7: #d6b5b9; --x-up: #3ddc97; --x-down: #ff8a8f; }
+      }
+      html:root[data-theme="light"] { color-scheme: only light; --text-primary: #1d1d1f; --text-secondary: #636366; --text-tertiary: #1d1d1f4d; --text-primary-on: #f5f5f7; --text-secondary-on: #aeaeb2; --fill-primary: #1d1d1f; --fill-primary-on: #f5f5f7; --fill-secondary: #1d1d1f80; --fill-tertiary: #e8e8ea; --fill-segment: #3a3a3c; --fill-system-red: #da2f35; --transparent-primary: #1d1d1f4d; --stroke-primary: #1d1d1f24; --stroke-secondary: #1d1d1f12; --stroke-primary-on: #f5f5f71a; --stroke-composer: #f5f5f780; --hover-wash: #1d1d1f0d; --hover-wash-primary-on: #f9f9fa26; --mat-regular: rgb(255 255 255 / 0.56); --mat-thin: rgb(255 255 255 / 0.22); --mat-agent: rgb(255 255 255 / 0.84); --chart-ink: #1d1d1f; --chart-ink-2: #1d1d1f80; --chart-ink-3: #1d1d1f4d; --chart-reference: #1d1d1f24; --chart-grid: #1d1d1f12; --chart-good: #607868; --chart-bad: #9c635e; --chart-1: #b1bcd2; --chart-2: #607868; --chart-3: #dbb691; --chart-4: #a79fb8; --chart-5: #d9c489; --chart-6: #7e9c9b; --chart-7: #c9a3a8; --x-up: #00703f; --x-down: #b3261e; }
+      html:root[data-theme="dark"] { color-scheme: only dark; --text-primary: #f5f5f7; --text-secondary: #a1a1a6; --text-tertiary: #f5f5f74d; --text-primary-on: #1d1d1f; --text-secondary-on: #5c5c60; --fill-primary: #f5f5f7; --fill-primary-on: #1d1d1f; --fill-secondary: #f5f5f780; --fill-tertiary: #2a2a2d; --fill-segment: #e2e2e4; --fill-system-red: #f1555b; --transparent-primary: #f5f5f74d; --stroke-primary: #f5f5f724; --stroke-secondary: #f5f5f712; --stroke-primary-on: #1d1d1f1a; --stroke-composer: #1d1d1f80; --hover-wash: #f5f5f70d; --hover-wash-primary-on: #1d1d1f14; --mat-regular: rgb(29 29 31 / 0.55); --mat-thin: rgb(29 29 31 / 0.4); --mat-agent: rgb(29 29 31 / 0.66); --chart-ink: #f5f5f7; --chart-ink-2: #f5f5f780; --chart-ink-3: #f5f5f74d; --chart-reference: #f5f5f724; --chart-grid: #f5f5f712; --chart-good: #8fa898; --chart-bad: #b97f7a; --chart-1: #c3ccdd; --chart-2: #8fa898; --chart-3: #e2c39f; --chart-4: #b9b2c9; --chart-5: #e2d09e; --chart-6: #96b3b2; --chart-7: #d6b5b9; --x-up: #3ddc97; --x-down: #ff8a8f; }
+      body { background: var(--fill-primary-on); color: var(--text-primary); }
+
+      /* v9 charts: fixed-height wrappers; Chart.js fills them (responsive, no aspect ratio) */
+      .x-cbox { position: relative; width: 100%; min-width: 0; overflow: hidden; }
+      .chart__canvas.x-cbox--bh { height: 220px; }
+      .chart__canvas.x-cbox--main { height: 320px; }
+      @media (max-width: 599px) { .chart__canvas.x-cbox--main { height: 280px; } }
+      .x-hspark, .x-spark { overflow: hidden; }
+      .x-segs button[aria-selected="true"] { background: var(--fill-primary); color: var(--text-primary-on); border-color: var(--fill-primary); }
+      .x-segs button:focus-visible { outline: 2px solid var(--fill-primary); outline-offset: 2px; }
+      .x-pan[hidden], .x-cbox[hidden], .x-empty[hidden], .x-exp[hidden] { display: none; }
+      .x-empty { display: grid; place-items: center; height: 220px; padding: 12px; border: 1px dashed var(--stroke-primary); border-radius: var(--r-s); background: var(--fill-primary-on); font: var(--type-label); color: var(--text-secondary); text-align: center; }
+
+      /* v9 jargon: a small ⓘ toggles a plain-Persian explanation */
+      .x-ib { position: relative; display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); min-width: var(--tap); min-height: var(--tap); margin: -10px -6px; flex: none; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text-secondary); font: var(--weight-medium) 16px/1 var(--sans); cursor: pointer; vertical-align: middle; }
+      .x-ib:hover, .x-ib[aria-expanded="true"] { color: var(--text-primary); background: var(--hover-wash); }
+      .x-ib:focus-visible { outline: 2px solid var(--fill-primary); outline-offset: 2px; }
+      .x-exp { margin-top: 6px; padding: 8px 10px; border-radius: var(--r-s); background: var(--fill-primary-on); font: var(--type-caption); color: var(--text-primary); }
+      .x-lvb .x-exp { background: var(--fill-tertiary); }
+      .x-h h2 { display: inline-flex; align-items: center; gap: 4px; }
+
+      /* v9 news */
+      .x-nw { display: grid; gap: 4px; min-width: 0; }
+      .x-nw__top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+      .x-nw__meta { font: var(--type-caption); color: var(--text-secondary); }
+      .x-nw a { display: flex; align-items: center; min-height: var(--tap); font: var(--type-label); color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--stroke-primary); text-underline-offset: 3px; }
+      .x-nw__sum { font: var(--type-small); }
+      .x-nw__tags { display: flex; flex-wrap: wrap; gap: 4px; }
+      .x-nw__chain { font: var(--type-caption); color: var(--text-secondary); }
+      .x-tag[data-t="mixed"] { --x-c: var(--text-secondary); }
+      .x-off { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 8px; padding: 2px 8px; border-radius: var(--r-pill); background: var(--fill-primary-on); font: var(--type-tag); color: var(--text-secondary); }
+      .x-off::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--fill-system-orange); }
     </style>
   </head>
   <body>
@@ -266,7 +321,7 @@
         <div class="x-top">
           <h1>رادار طلا و دلار</h1>
           <button class="x-ibtn" id="refresh" type="button" aria-labelledby="refreshName" title="به‌روزرسانی همهٔ قیمت‌ها"><span aria-hidden="true">⟳</span><span aria-hidden="true">تازه‌سازی</span><span hidden id="refreshName">تازه‌سازی قیمت‌ها</span></button>
-          <button class="x-ibtn" id="theme-btn" type="button" aria-labelledby="themeName" title="تغییر حالت روشن و تاریک"><span aria-hidden="true">◐</span><span aria-hidden="true">تم</span><span hidden id="themeName">تم روشن یا تاریک</span></button>
+          <button class="x-ibtn" id="x-theme" type="button" aria-label="تم: خودکار؛ برای تغییر بزنید" title="خودکار ← روشن ← تیره"><span aria-hidden="true">◐</span><span aria-hidden="true" id="themeTxt">خودکار</span></button>
         </div>
         <div class="x-bar">
           <span class="x-pill" id="conn" role="status" aria-live="polite"><span class="x-dot" id="connDot"></span><span id="connTxt">در حال اتصال…</span></span>
@@ -293,26 +348,33 @@
         </section>
 
         <section class="x-card" id="avgCard" aria-label="میانگین حباب">
-          <div class="x-h"><h2>میانگین حباب</h2><small id="avgSrc">…</small></div>
-          <p class="x-sub" style="margin-top:0">طلای ۱۸ عیار</p>
+          <div class="x-h"><h2>میانگین حباب <button class="x-ib" type="button" aria-expanded="false" aria-controls="exp-bub1" aria-label="حباب یعنی چه؟">ⓘ</button></h2><small id="avgSrc">…</small></div>
+          <p class="x-exp" id="exp-bub1" hidden>حباب: چند درصد قیمت بازار از ارزش ذاتی بیشتر یا کمتر است. ارزش ذاتی از قیمت انس جهانی × دلار آزاد، به نسبت عیار، حساب می‌شود. حباب مثبت یعنی بالاتر از ارزش طلای داخلش می‌خرید؛ منفی یعنی ارزان‌تر.</p>
+          <div class="x-segs" id="bhTog" role="tablist" aria-label="دارایی" style="margin-top:4px">
+            <button type="button" role="tab" id="tab-g18" data-k="g18" aria-selected="true" aria-controls="pan-g18" tabindex="0">طلای ۱۸ عیار</button>
+            <button type="button" role="tab" id="tab-emami" data-k="emami" aria-selected="false" aria-controls="pan-emami" tabindex="-1">سکه امامی</button>
+          </div>
+          <div class="x-pan" role="tabpanel" id="pan-g18" aria-labelledby="tab-g18">
           <div class="x-tiles" id="avg18">
             <div class="x-tile"><span class="x-tile__l">۱ ماه</span><b class="x-tile__v x-num" id="a18m0">---</b><span class="x-avgd" id="a18d0"></span><span class="x-tile__n" id="a18n0"></span></div>
             <div class="x-tile"><span class="x-tile__l">۳ ماه</span><b class="x-tile__v x-num" id="a18m1">---</b><span class="x-avgd" id="a18d1"></span><span class="x-tile__n" id="a18n1"></span></div>
             <div class="x-tile"><span class="x-tile__l">۶ ماه</span><b class="x-tile__v x-num" id="a18m2">---</b><span class="x-avgd" id="a18d2"></span><span class="x-tile__n" id="a18n2"></span></div>
           </div>
-          <p class="x-sub">سکه امامی</p>
-          <div class="x-tiles x-tiles--s" id="avgEm">
+          <div class="chart__canvas x-cbox x-cbox--bh" id="bhBox-g18" style="margin-top:10px"><canvas id="bhChart-g18" role="img" aria-label="حباب طلای ۱۸ عیار در ۶ ماه با خطوط میانگین"></canvas></div>
+          <p class="x-empty" id="bhEmpty-g18" hidden></p>
+          <div class="x-cinfo" id="bhInfo-g18"></div>
+          </div>
+          <div class="x-pan" role="tabpanel" id="pan-emami" aria-labelledby="tab-emami" hidden>
+          <div class="x-tiles" id="avgEm">
             <div class="x-tile"><span class="x-tile__l">۱ ماه</span><b class="x-tile__v x-num" id="aEmm0">---</b><span class="x-avgd" id="aEmd0"></span><span class="x-tile__n" id="aEmn0"></span></div>
             <div class="x-tile"><span class="x-tile__l">۳ ماه</span><b class="x-tile__v x-num" id="aEmm1">---</b><span class="x-avgd" id="aEmd1"></span><span class="x-tile__n" id="aEmn1"></span></div>
             <div class="x-tile"><span class="x-tile__l">۶ ماه</span><b class="x-tile__v x-num" id="aEmm2">---</b><span class="x-avgd" id="aEmd2"></span><span class="x-tile__n" id="aEmn2"></span></div>
           </div>
-          <p class="fineprint" style="margin-top:6px">زیر هر میانگین: فاصلهٔ حباب فعلی از آن، به واحد درصد. سبز یعنی حباب فعلی زیر میانگین است، قرمز یعنی بالای آن.</p>
-          <div class="x-segs" id="bhTog" role="group" aria-label="نمودار حباب" style="margin-top:10px">
-            <button type="button" data-k="g18" aria-pressed="true">طلای ۱۸ عیار</button>
-            <button type="button" data-k="emami" aria-pressed="false">سکه امامی</button>
+          <div class="chart__canvas x-cbox x-cbox--bh" id="bhBox-emami" style="margin-top:10px"><canvas id="bhChart-emami" role="img" aria-label="حباب سکه امامی در ۶ ماه با خطوط میانگین"></canvas></div>
+          <p class="x-empty" id="bhEmpty-emami" hidden></p>
+          <div class="x-cinfo" id="bhInfo-emami"></div>
           </div>
-          <div class="chart__canvas"><canvas id="bhChart" role="img" aria-label="حباب در ۶ ماه با خطوط میانگین"></canvas></div>
-          <div class="x-cinfo" id="bhInfo"></div>
+          <p class="fineprint" style="margin-top:6px">زیر هر میانگین: فاصلهٔ حباب فعلی از آن، به واحد درصد. سبز یعنی حباب فعلی زیر میانگین است، قرمز یعنی بالای آن.</p>
         </section>
 
         <section class="x-card" id="prices" aria-label="قیمت زنده">
@@ -324,7 +386,8 @@
         </section>
 
         <section class="x-card" id="bubbles" aria-label="حباب‌ها">
-          <div class="x-h"><h2>حباب</h2><small id="histSrc">۳۰ روز</small></div>
+          <div class="x-h"><h2>حباب <button class="x-ib" type="button" aria-expanded="false" aria-controls="exp-bub2" aria-label="حباب یعنی چه؟">ⓘ</button></h2><small id="histSrc">۳۰ روز</small></div>
+          <p class="x-exp" id="exp-bub2" hidden>حباب: فاصلهٔ قیمت بازار از ارزش ذاتی (انس × دلار آزاد، به نسبت عیار). مثبت یعنی گران‌تر از طلای داخلش، منفی یعنی ارزان‌تر. خط‌چین هر نمودار میانگین ۳۰ روز است.</p>
           <div class="x-tiles">
             <div class="x-tile"><span class="x-tile__l">طلای ۱۸ عیار</span><b class="x-tile__v x-num" id="b18">---</b><span class="x-tile__n" id="b18M"></span><div class="x-spark"><canvas id="sp18" role="img" aria-label="حباب ۱۸ عیار در ۳۰ روز"></canvas></div></div>
             <div class="x-tile"><span class="x-tile__l">سکه امامی</span><b class="x-tile__v x-num" id="bEm">---</b><span class="x-tile__n" id="bEmM"></span><div class="x-spark"><canvas id="spEm" role="img" aria-label="حباب سکه امامی در ۳۰ روز"></canvas></div></div>
@@ -350,7 +413,7 @@
         <section class="x-card" id="chartCard" aria-label="نمودار">
           <select class="x-sel" id="cInst" aria-label="دارایی"></select>
           <div class="x-segs" id="cTf" role="group" aria-label="بازه"></div>
-          <div class="chart__canvas"><canvas id="chart" role="img" aria-label="نمودار قیمت"></canvas></div>
+          <div class="chart__canvas x-cbox x-cbox--main" id="chartBox"><canvas id="chart" role="img" aria-label="نمودار قیمت"></canvas></div>
           <div class="x-cinfo" id="cInfo">…</div>
         </section>
 
@@ -371,7 +434,8 @@
         </section>
 
         <section class="x-card" id="news" aria-label="خبر و اثر">
-          <div class="x-h"><h2>خبر و اثر احتمالی بر طلا</h2></div>
+          <div class="x-h"><h2>خبر و اثر احتمالی بر طلا</h2><small class="x-num" id="newsUpd"></small></div>
+          <p class="x-off" id="newsOff" hidden>اخبار آفلاین</p>
           <ul class="x-rows" id="newsRows"></ul>
         </section>
       </main>
@@ -409,6 +473,7 @@
   "fundMedian": 0.82,
   "bubbleHistoryNote": "Comment: the 2026-12-05 value −2.85 is TGJU's own published close bubble. −3.52 was the multi-source median, so this is a method correction, not a filter dodge.",
   "news": [
+    { "title": "فدرال رزرو نرخ بهره را ۰٫۲۵ واحد افزایش داد (۴٫۰۰–۴٫۲۵٪)", "summary": "فدرال رزرو چهارشنبه ۹ دسامبر ۲۰۲۶ با رأی ۱۲–۰ نرخ را بالا برد؛ دومین افزایش امسال، و پیش‌بینی دست‌کم دو افزایش دیگر در ۲۰۲۷", "priority": 5, "time": "2026-12-09T22:30:00+03:30", "source": "Federal Reserve", "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm", "impact": { "ounce": "down", "usd_irr": "up", "gold_ir": "mixed" }, "chain": "نرخ بالاتر ← دلار جهانی قوی‌تر و بازده اوراق بالاتر ← فشار نزولی بر انس؛ در ایران افت انس با دلار آزاد جبران می‌شود" },
     { "headline": "NFP نوامبر −۶ هزار (انتظار +۹۲ هزار)", "impact": "بازار کار ضعیف → فشار کمتر برای افزایش نرخ بهره → دلار و بازده واقعی ↓ → انس ↑", "tag": "up", "tagLabel": "صعودی", "link": "https://www.kitco.com/news/article/2026-12-04/golds-recovery-faces-critical-test-fed-and-inflation-take-center-stage" },
     { "headline": "فدرال این هفته: +۲۵ واحد کاملاً قیمت‌گذاری شده، احتمال ۵۰ واحد ~۱۰٪", "impact": "اگر ۵۰ یا لحن انقباضی → دلار ↑ → انس ↓؛ اگر ۲۵ و لحن ملایم → اثر محدود/مثبت", "tag": "down", "tagLabel": "نزولی (ریسک)", "link": "https://www.fxstreet.com/analysis/gold-weekly-forecast-fed-policy-decision-us-cpi-to-dictate-direction-into-year-end-202612041433" },
     { "headline": "CPI آمریکا این هفته", "impact": "تورم بالاتر از انتظار → انتظار نرخ بالاتر → انس ↓؛ پایین‌تر → انس ↑", "tag": "neutral", "tagLabel": "خنثی (رویداد)", "link": "https://www.fxstreet.com/analysis/gold-weekly-forecast-fed-policy-decision-us-cpi-to-dictate-direction-into-year-end-202612041433" },
@@ -438,29 +503,26 @@
     <script src="datalabels.js"></script>
     <script src="hark-charts.js"></script>
     <script>
-      /* Every chart and sparkline is sized from its box after layout: clientWidth × devicePixelRatio, redrawn on resize. */
+      /* Every chart is responsive inside a wrapper of fixed height (no aspect ratio), and a ResizeObserver on that
+         wrapper calls chart.resize() whenever it changes size: a tab shown, a rotation, a font swap. */
       (function () {
         if (!window.Chart) return;
-        Chart.defaults.responsive = false;
+        Chart.defaults.responsive = true;
         Chart.defaults.maintainAspectRatio = false;
         Chart.register({
           id: "xFit",
           afterInit: function (c) {
             var box = c.canvas && c.canvas.parentNode;
-            if (!box) return;
+            if (!box || !window.ResizeObserver) return;
             var raf = 0;
-            var go = function () {
-              raf = 0;
-              if (!c.canvas) return;
-              var w = box.clientWidth, h = box.clientHeight, dpr = window.devicePixelRatio || 1;
-              if (!w || !h) return;
-              if (c.width === w && c.height === h && c.currentDevicePixelRatio === dpr) return;
-              c.resize(w, h);
-            };
-            var later = function () { if (!raf) raf = requestAnimationFrame(go); };
-            if (window.ResizeObserver) { c.$xro = new ResizeObserver(later); c.$xro.observe(box); }
-            else window.addEventListener("resize", later);
-            later();
+            c.$xro = new ResizeObserver(function () {
+              if (raf) return;
+              raf = requestAnimationFrame(function () {
+                raf = 0;
+                if (c.canvas && box.clientWidth > 0 && box.clientHeight > 0) c.resize();
+              });
+            });
+            c.$xro.observe(box);
           },
           afterDestroy: function (c) { if (c.$xro) c.$xro.disconnect(); }
         });
@@ -607,14 +669,16 @@ function recompute(k){const it=I[k];const all=Object.entries(it.src);if(!all.len
   dirty.add(k);scheduleRender();return;}
  it.stale=false;it.staleAt=null;
  const old=it.value;it.value=v;it.via=via;
- const pickChg=list=>{for(const s of list){const r=it.src[s];if(r&&!r.isStale&&!r.excluded&&Number.isFinite(r.chg))return r.chg;}return null;};
- if(k==='xau'){const x=xau24();it.chgMode=x?x.mode:null;it.chg=x?x.v:pickChg(['kitco','tgju','nerkhara']);}
- else{it.chgMode=null;it.chg=pickChg(['nerkhara','tgju','navasan']);}
+ /* a source's own % is used only when that source's price is the price shown, never across sources */
+ const pickChg=list=>{for(const s of list){const r=it.src[s];if(r&&!r.isStale&&!r.excluded&&Number.isFinite(r.chg)&&Math.abs(r.v/v-1)<5e-4)return r.chg;}return null;};
  const hs=used.map(e=>e[1].hi).filter(x=>x>0),ls=used.map(e=>e[1].lo).filter(x=>x>0);
  it.hi=hs.length?Math.max(...hs):null;it.lo=ls.length?Math.min(...ls):null;
  if(old!==v){it.prev=old;it.changedAt=now();
   const L=it.live;if(!L.length||L[L.length-1].v!==v||now()-L[L.length-1].t>60000){L.push({t:now(),v});if(L.length>4000)L.shift();}
   sparkDirty.add(k);}
+ /* the four live tiles: the % comes from the sparkline's own series and reference (see sparkModel) */
+ syncModel(k);
+ if(!it.model)it.chg=pickChg(k==='xau'?['kitco','tgju','nerkhara']:['nerkhara','tgju','navasan']);
  dirty.add(k);
  scheduleRender();
 }
@@ -925,8 +989,10 @@ async function loadHistory(force){
    if(!ov)return null;return {d:d,v:(m[d]/intrinsic(ov,u[d])-1)*100};}).filter(Boolean);};
   try{const out=build(await tgDaily('geram18',10,HIST_DAYS),function(oz,usd){return oz*usd/31.1035*0.75;});if(out.length>=20){hist=out;histLabel='TGJU · ۳۰ روز';src18='tgju';}}catch(e){}
   try{const e=build(await tgDaily('sekee',10,HIST_DAYS),function(oz,usd){return oz*usd*0.2354;});if(e.length>=5){emHist=e;srcEm='tgju';}}catch(e){}}
- setText($('histSrc'),histLabel);
- renderSignal();drawSparks();renderAvg();drawBh();}
+ setText($('histSrc'),histLabel);histLoaded=true;
+ renderSignal();drawSparks();renderAvg();drawBh();
+ /* TGJU daily closes may now give the live tiles their "yesterday's close" reference */
+ for(const k of HERO){dirty.add(k);sparkDirty.add(k);}scheduleRender();}
 
 /* ---------- signal ---------- */
 let sigState=null,armedAudio=false,actx=null;const alertAt={};const HYST=0.3,ALERT_GAP=10*60000;
@@ -973,19 +1039,33 @@ document.addEventListener('pointerdown',function(){armedAudio=true;
  if(actx&&actx.state==='suspended')actx.resume();},{once:true});
 
 /* ---------- sparklines (Chart.js, autoscaled: never from zero) ---------- */
+/* a chart is only ever created in a box that is laid out; otherwise it waits until the box gets a size */
+function shown(box){return !!box&&box.clientWidth>0&&box.clientHeight>0&&box.getClientRects().length>0;}
+function whenShown(box,fn){box.__wfn=fn;if(box.__wro)return;
+ if(!window.ResizeObserver){setTimeout(function(){const f=box.__wfn;box.__wfn=null;if(f)f();},1000);return;}
+ box.__wro=new ResizeObserver(function(){if(!shown(box))return;box.__wro.disconnect();box.__wro=null;const f=box.__wfn;box.__wfn=null;if(f)requestAnimationFrame(f);});
+ box.__wro.observe(box);}
+/* area fill: the line's own colour, 0.35 at the top fading to 0.04 at the bottom, read from the theme at each draw */
+function rgbOf(token){const c=String(Hark.color(token)||'').match(/[\d.]+/g);return c&&c.length>=3?c.slice(0,3).join(','):'128,128,128';}
+function grad(token){const f=function(ctx){const a=ctx.chart.chartArea;if(!a)return 'transparent';const rgb=rgbOf(token);
+ const g=ctx.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,'rgba('+rgb+',0.35)');g.addColorStop(1,'rgba('+rgb+',0.04)');return g;};
+ f.$hark=true;return f;}
+function dirCol(d){return d==='up'?'var(--x-up)':d==='down'?'var(--x-down)':'var(--chart-ink-2)';}
 const sparks={};
+/* ref: the faint dashed baseline (the reference price), always inside the y range so the line visibly sits above or below it */
 function spark(cv,vals,col,ref){if(!cv)return;const id=cv.id;
- if(vals.length<2){if(sparks[id]){sparks[id].destroy();delete sparks[id];}return;}
+ if(!vals||vals.length<2){if(sparks[id]){sparks[id].destroy();delete sparks[id];}return;}
+ const box=cv.parentNode;if(!shown(box)){whenShown(box,function(){spark(cv,vals,col,ref);});return;}
  let lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals);if(ref!=null){lo=Math.min(lo,ref);hi=Math.max(hi,ref);}
- const pad=(hi-lo||Math.abs(hi)*0.001||1)*0.1;
- const ds=[{label:'',data:vals,borderColor:col,backgroundColor:Hark.wash(col,0.15),fill:true,borderWidth:1.5,pointRadius:0}];
- if(ref!=null)ds.push({label:'',data:vals.map(function(){return ref;}),borderColor:'var(--chart-reference)',borderDash:[3,4],borderWidth:1,pointRadius:0});
+ const pad=(hi-lo||Math.abs(hi)*0.001||1)*0.12;
+ const ds=[{label:'',data:vals,borderColor:col,backgroundColor:grad(col),fill:'start',borderWidth:1.5,pointRadius:0}];
+ if(ref!=null)ds.push({label:'',data:vals.map(function(){return ref;}),borderColor:'var(--chart-ink-3)',borderDash:[3,3],borderWidth:1,pointRadius:0,fill:false});
  const labels=vals.map(function(_,i){return i;});
  const c=sparks[id];
  if(c){c.data.labels=labels;c.data.datasets=ds;c.options.scales.y.min=lo-pad;c.options.scales.y.max=hi+pad;c.update('none');return;}
  sparks[id]=new Chart(cv,{type:'line',data:{labels:labels,datasets:ds},
-  options:{plugins:{legend:{display:false},tooltip:{enabled:false},datalabels:{display:false}},events:[],
-   scales:{x:{display:false},y:{display:false,min:lo-pad,max:hi+pad}},layout:{padding:0},animation:false}});}
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false},datalabels:{display:false}},events:[],
+   scales:{x:{display:false},y:{display:false,min:lo-pad,max:hi+pad}},layout:{padding:{top:2,bottom:0}},animation:false}});}
 function drawSparks(){
  const a=last30(hist);spark($('sp18'),a.map(function(p){return p.v;}),'var(--chart-ink)',mean30(hist));
  const e=last30(emHist);spark($('spEm'),e.map(function(p){return p.v;}),'var(--chart-ink)',e.length?mean30(emHist):null);}
@@ -997,8 +1077,22 @@ function renderBubbles(){
   n.style.color=p[1]==null?'':'var(--x-'+sign(p[1])+')';});
  setText($('b18M'),methodTxt(b18o));setText($('bEmM'),methodTxt(bEmo));}
 
-/* only http(s) links become anchors */
-function safeUrl(u){try{const x=new URL(String(u||''));return /^https?:$/.test(x.protocol)?x.href:null;}catch(e){return null;}}
+/* only https links become anchors */
+function safeUrl(u){try{const x=new URL(String(u||''));return x.protocol==='https:'?x.href:null;}catch(e){return null;}}
+/* jargon in plain Persian: a small ⓘ button toggles the explanation (delegated handler at boot) */
+const GLOSS=[
+ {re:/اشباع خرید/,t:'اشباع خرید (RSI بالای ۷۰): قیمت در روزهای اخیر سریع بالا رفته؛ احتمال توقف یا اصلاح کوتاه بیشتر است، ولی به‌تنهایی سیگنال فروش نیست.'},
+ {re:/اشباع فروش/,t:'اشباع فروش (RSI زیر ۳۰): قیمت در روزهای اخیر سریع پایین آمده؛ احتمال توقف یا برگشت کوتاه بیشتر است، ولی به‌تنهایی سیگنال خرید نیست.'},
+ {re:/MACD|مکدی/i,t:'MACD: فاصلهٔ میانگین کوتاه‌مدت و بلندمدت قیمت. بالای خط سیگنال یعنی شتاب صعودی بیشتر شده و پایین آن یعنی شتاب کم شده؛ همیشه کمی دیرتر از قیمت حرکت می‌کند.'},
+ {re:/بولینگر|Bollinger/i,t:'باند بولینگر: محدوده‌ای دور میانگین ۲۰ روزه که با نوسان پهن و باریک می‌شود. نزدیک باند بالا یعنی قیمت نسبت به روزهای اخیر گران است، نزدیک باند پایین یعنی ارزان؛ باند باریک اغلب پیش از یک حرکت تند است.'},
+ {re:/SMA/,t:'SMA۵۰/۲۰۰: میانگین سادهٔ قیمت در ۵۰ و ۲۰۰ روز اخیر. قیمت زیر آن‌ها یعنی روند بلندتر هنوز نزولی است، حتی اگر کوتاه‌مدت برگشته باشد.'},
+ {re:/حباب/,t:'حباب: چند درصد قیمت بازار از ارزش ذاتی (انس × دلار آزاد، به نسبت عیار) بیشتر یا کمتر است. مثبت یعنی گران‌تر از طلای داخلش، منفی یعنی ارزان‌تر.'}];
+let expN=0;
+function glossFor(text){return GLOSS.filter(g=>g.re.test(String(text||'')));}
+function infoBtn(id,label){return h('button',{class:'x-ib',type:'button','aria-expanded':'false','aria-controls':id,'aria-label':'توضیح '+label},'ⓘ');}
+/* appends one ⓘ per term to `host` and the matching hidden explanations to `after`; returns nothing */
+function explain(text,host,after){glossFor(text).forEach(function(g){const id='exp-'+(++expN);
+ host.appendChild(infoBtn(id,(String(text).match(g.re)||[''])[0]));after.appendChild(h('p',{class:'x-exp',id:id,hidden:''},g.t));});}
 /* ---------- daily sections ---------- */
 function renderDaily(){
  setText($('dailyDate'),D.dateFa);
@@ -1009,11 +1103,14 @@ function renderDaily(){
   const hd=el('div','x-lvb__h');
   hd.appendChild(el('b',null,r.name));hd.appendChild(el('small',null,r.unit));
   const tr=el('span','x-lvb__tr',r.trend);tr.setAttribute('title','روند');hd.appendChild(tr);
-  const rsi=el('span','x-lvb__rsi'+(r.rsi>=70?' is-hot':''));
+  const rsi=el('span','x-lvb__rsi'+(r.rsi>=70||r.rsi<=30?' is-hot':''));
   rsi.appendChild(el('span',null,'RSI'));rsi.appendChild(el('b','x-num',fmt(r.rsi,0)));
-  if(r.rsiNote)rsi.appendChild(el('span',null,'· '+r.rsiNote));
-  hd.appendChild(rsi);blk.appendChild(hd);
-  if(r.trendNote)blk.appendChild(el('p','x-lvb__note',r.trendNote));
+  const rsiNote=r.rsiNote||(r.rsi>=70?'اشباع خرید':r.rsi<=30?'اشباع فروش':'');
+  if(rsiNote)rsi.appendChild(el('span',null,'· '+rsiNote));
+  hd.appendChild(rsi);const exps=el('div');explain(rsiNote,hd,exps);blk.appendChild(hd);blk.appendChild(exps);
+  /* trend, MACD and Bollinger notes, each with its own ⓘ when it uses a term */
+  [r.trendNote,r.macdNote||r.macd,r.bbNote||r.bollinger].filter(x=>typeof x==='string'&&x).forEach(function(t){
+   const p=el('p','x-lvb__note',t+' '),box=el('div');explain(t,p,box);blk.appendChild(p);blk.appendChild(box);});
   const g=el('div','x-lvb__g');
   [['s1','حمایت ۱'],['s2','حمایت ۲'],['r1','مقاومت ۱'],['r2','مقاومت ۲']].forEach(function(c){
    const cell=el('div');cell.appendChild(el('span',null,c[1]));cell.appendChild(el('b','x-num',fmt(r[c[0]],0)));g.appendChild(cell);});
@@ -1021,8 +1118,8 @@ function renderDaily(){
 
  const st=$('stratRows');clear(st);
  D.strategy.forEach(function(s){const li=el('li'),box=el('div','x-strat');
-  box.appendChild(el('b',null,s.term));box.appendChild(el('p',null,s.text));
-  box.appendChild(el('span','chip','اطمینان '+s.confidence));li.appendChild(box);st.appendChild(li);});
+  box.appendChild(el('b',null,s.term));const sp=el('p',null,s.text+' ');const sx=el('div');sx.style.gridColumn='2';explain(s.text,sp,sx);box.appendChild(sp);
+  box.appendChild(el('span','chip','اطمینان '+s.confidence));if(sx.firstChild)box.appendChild(sx);li.appendChild(box);st.appendChild(li);});
  setText($('stratNote'),D.strategyNote);
 
  const fr=$('fundRows');clear(fr);
@@ -1034,14 +1131,50 @@ function renderDaily(){
   const v=el('b','x-num');v.appendChild(sg(f.bubble,2));v.style.color='var(--x-'+sign(f.bubble)+')';
   box.appendChild(v);li.appendChild(box);fr.appendChild(li);});
 
- const nr=$('newsRows');clear(nr);
- D.news.forEach(function(n){const li=el('li'),box=el('div','x-news');
-  const url=safeUrl(n.link);let a;
-  if(url){a=el('a',null,n.headline);a.href=url;a.target='_blank';a.rel='noopener noreferrer';}
-  else a=el('span','x-news__t',n.headline);
+ if(!newsLive)renderNews(D.news,null,true);}
+
+/* ---------- news: news.json (same origin) hourly, else the embedded daily news ---------- */
+const PRI_FA={5:'مهم‌ترین',4:'مهم',3:'متوسط',2:'کم‌اهمیت',1:'جزئی'};
+const IMP_FA={ounce:'انس',usd_irr:'دلار آزاد',gold_ir:'طلای داخلی'},IMP_DIR={up:'↑',down:'↓',mixed:'↕'};
+/* accepts the feed schema and the older daily format (headline / impact text / tag / link) */
+function normNews(n,i){if(!n||typeof n!=='object')return null;const title=String(n.title||n.headline||'').trim();if(!title)return null;
+ const p=Math.round(Number(n.priority));const t=Date.parse(String(n.time||''));
+ const imp=n.impact&&typeof n.impact==='object'?n.impact:null;
+ return {title:title.slice(0,300),summary:String(n.summary||'').slice(0,600),priority:p>=1&&p<=5?p:3,t:isNaN(t)?null:t,source:String(n.source||'').slice(0,80),
+  url:safeUrl(n.url||n.link),impact:imp,chain:String(n.chain||(typeof n.impact==='string'?n.impact:'')).slice(0,600),tag:n.tag,tagLabel:n.tagLabel,i:i};}
+function sortNews(list){return (Array.isArray(list)?list:[]).map(normNews).filter(Boolean)
+ .sort((a,b)=>b.priority-a.priority||(b.t||0)-(a.t||0)||a.i-b.i);}
+let newsLive=null,newsAt=0,newsBusy=false;
+function renderNews(items,updated,pending){const list=sortNews(items),nr=$('newsRows');clear(nr);
+ const live=updated!==null&&updated!==undefined;
+ $('newsOff').hidden=live||!!pending;
+ const ut=live?Date.parse(String(updated)):NaN;
+ setText($('newsUpd'),live?'به‌روزرسانی: '+(isNaN(ut)?'---':hmOf(ut)):'دادهٔ روزانه: '+(D.dateFa||''));
+ list.forEach(function(n){const li=el('li'),box=el('article','x-nw'),top=el('div','x-nw__top');
+  top.appendChild(el('span','chip'+(n.priority===5?' chip--solid':''),'اولویت '+fmt(n.priority)+' · '+PRI_FA[n.priority]));
+  const meta=[n.source,n.t?tzDT.format(new Date(n.t)):''].filter(Boolean).join(' · ');if(meta)top.appendChild(el('span','x-nw__meta',meta));
+  box.appendChild(top);
+  let a;if(n.url){a=el('a',null,n.title);a.href=n.url;a.target='_blank';a.rel='noopener noreferrer';}else a=el('span','x-news__t',n.title);
   box.appendChild(a);
-  const tg=el('span','x-tag',n.tagLabel);tg.dataset.t=n.tag;box.appendChild(tg);
-  box.appendChild(el('p',null,n.impact));li.appendChild(box);nr.appendChild(li);});}
+  if(n.summary)box.appendChild(el('p','x-nw__sum',n.summary));
+  const tags=el('div','x-nw__tags');
+  if(n.impact){for(const k in IMP_FA){const d=n.impact[k];if(!IMP_DIR[d])continue;const tg=el('span','x-tag',IMP_FA[k]+' '+IMP_DIR[d]);tg.dataset.t=d;tags.appendChild(tg);}}
+  else if(n.tagLabel){const tg=el('span','x-tag',String(n.tagLabel));tg.dataset.t=String(n.tag||'');tags.appendChild(tg);}
+  if(tags.firstChild)box.appendChild(tags);
+  if(n.chain)box.appendChild(el('p','x-nw__chain',n.chain));
+  li.appendChild(box);nr.appendChild(li);});}
+async function loadNews(){if(newsBusy)return;newsBusy=true;newsAt=now();
+ /* no fetch where the feed cannot exist: file://, a framed preview, or Hark's single-file hosting */
+ let framed=true;try{framed=window.self!==window.top;}catch(e){}
+ try{if(!/^https?:$/.test(location.protocol)||framed||/amazonaws\.com$|(^|\.)hark\.com$/i.test(location.hostname))throw Error('no feed origin');
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),15000);let j;
+  try{const r=await fetch('news.json?t='+now(),{cache:'no-store',credentials:'same-origin',signal:ctl.signal});if(!r.ok)throw Error('HTTP '+r.status);j=await r.json();}
+  finally{clearTimeout(to);}
+  if(!j||!Array.isArray(j.items)||!sortNews(j.items).length)throw Error('empty feed');
+  newsLive={items:j.items,updated:String(j.updated||'')};renderNews(newsLive.items,newsLive.updated);}
+ catch(e){/* keep the last good feed if there is one; otherwise the embedded daily news, marked offline */
+  if(newsLive)renderNews(newsLive.items,newsLive.updated);else renderNews(D.news,null);}
+ finally{newsBusy=false;}}
 
 /* ---------- live tiles and gold list (v4) ---------- */
 /* dirty: assets whose text may have changed; sparkDirty: assets whose value moved (sparkline redraw) */
@@ -1091,25 +1224,53 @@ function renderDetail(k,e){const it=I[k];const keys=Object.keys(it.src);
  const hl=!!(it.hi&&it.lo);show(e.dHL.row,hl);if(hl)setText(e.dHL.v,fmt(it.lo,it.dec)+' / '+fmt(it.hi,it.dec));
  const bo=bubOf(k);show(e.dBub.row,bo.v!=null);if(bo.v!=null)fill(e.dBub.v,fmt(bo.t,0)+' | ',sg(bo.v),' · '+methodTxt(bo));}
 function flash(el,up){el.classList.remove('x-flashUp','x-flashDown');void el.offsetWidth;el.classList.add(up?'x-flashUp':'x-flashDown');}
-function chgNodes(it){if(it.chg==null)return ['---'];const a=arrow(it.chg);return [a?a+' ':'',sg(it.chg)];}
-function chgCls(it){return it.chg==null?'x-flat':cls(it.chg);}
+/* sign judged on the shown (2-decimal) value, so a «۰٫۰۰٪» is never green or red */
+function chgR(it){return Number(Number(it.chg).toFixed(2));}
+function chgNodes(it){if(it.chg==null)return ['---'];const a=arrow(chgR(it));return [a?a+' ':'',sg(it.chg)];}
+function chgCls(it){return it.chg==null?'x-flat':cls(chgR(it));}
 /* newest price time across every source, stale ones included (srcAgeText skips stale and excluded ones) */
 function newestAt(it){let t=0;for(const s in it.src){const r=it.src[s];t=Math.max(t,r.t||r.at||0);}return t||null;}
 function srcAgeText(it){let t=null;for(const s in it.src){const r=it.src[s];if(r.excluded||r.isStale)continue;const x=r.t||null;if(x&&(!t||x>t))t=x;}return t;}
 /* tile sparkline: today's intraday series, then every live value since */
-const intraPts={};
-async function loadIntra(){for(const k of ['usd','usdt','g18']){try{const r=await intraday(k);if(r){intraPts[k]=r.pts;dirty.add(k);sparkDirty.add(k);}}catch(e){}}scheduleRender();}
-function sparkPts(k){const it=I[k];let pts=[];
- if(k==='xau'){const c=histCache['bq:5m'];if(c&&c.pts.length){const end=c.pts[c.pts.length-1].t;pts=c.pts.filter(p=>p.t>=end-864e5);}}
- else if(intraPts[k])pts=intraPts[k];
- if(pts.length<2){const c=histCache[k==='xau'?'bq:1h':'nk:'+it.nk];pts=c?c.pts.slice(k==='xau'?-24:-30):[];}
- const last=pts.length?pts[pts.length-1].t:0;
- pts=pts.concat(it.live.filter(p=>p.t>last));
- if(it.value&&pts.length)pts=pts.concat([{t:now(),v:it.value}]);return pts;}
-function heroSpark(k){const pts=sparkPts(k);const v=pts.map(p=>p.v);
- spark(cardEls[k].spark,v,v.length&&v[v.length-1]>=v[0]?'var(--chart-good)':'var(--chart-bad)');}
-function chgSuffix(k,it){if(it.chg==null)return '';
- if(k==='xau'){const o=isMarketOpen(mkt);return o===true?' · ۲۴ ساعت':o===false?' · تغییر ۲۴ساعتهٔ جلسهٔ آخر':' · ۲۴ ساعت (تقریبی)';}return ' امروز';}
+const intraPts={},intraNote={};
+async function loadIntra(){for(const k of ['usd','usdt','g18']){try{const r=await intraday(k);if(r){intraPts[k]=r.pts;intraNote[k]=r.note;recompute(k);dirty.add(k);sparkDirty.add(k);}}catch(e){}}scheduleRender();}
+/* One model per live tile, so the % and the sparkline always agree:
+   pts  = the sparkline's series, ending with the displayed median price;
+   ref  = the reference: yesterday's close in that same series (or TGJU's own daily close for a TGJU tick series),
+          else the series' first point today; the ounce uses the price 24 hours back in its own bars;
+   chg  = displayed median vs ref; dir colours the line, its fill and the % text alike. */
+function tehDay0(t){const d=new Date(t+TEH_OFF);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-TEH_OFF;}
+function tehDate(t){return new Date(t+TEH_OFF).toISOString().slice(0,10);}
+function tgCloseBefore(k,day0,near){const c=histCache['tgs:'+I[k].tg];if(!c||!c.map||!near)return null;const ds=tehDate(day0);let best=null;
+ for(const d in c.map)if(d<ds&&(!best||d>best))best=d;const v=best?c.map[best]:null;return v&&Math.abs(v/near-1)<0.08?v:null;}
+function sparkModel(k){const it=I[k];if(!it.value)return null;let base=[],ref=null,chgLbl='',winLbl='',refTxt='';
+ if(k==='xau'){
+  for(const key of ['bq:5m','bq:1h']){const c=histCache[key];if(c&&c.pts.length>=2){const end=c.pts[c.pts.length-1].t;base=c.pts.filter(p=>p.t>=end-864e5);if(base.length>=2)break;}}
+  if(base.length<2)return null;
+  ref=base[0].v;chgLbl=isMarketOpen(mkt)===false?'۲۴ ساعتِ جلسهٔ آخر':'۲۴ ساعت';refTxt='قیمت ۲۴ ساعت پیش';
+ }else{
+  const day0=tehDay0(now()),s=intraPts[k];
+  if(s&&s.length>=2){const pre=s.filter(p=>p.t<day0),td=s.filter(p=>p.t>=day0);chgLbl='امروز';
+   if(td.length){base=td;
+    if(pre.length){ref=pre[pre.length-1].v;refTxt='بستهٔ دیروز';}
+    else{const tg=/TGJU/.test(intraNote[k]||'')?tgCloseBefore(k,day0,td[0].v):null;
+     if(tg){ref=tg;refTxt='بستهٔ دیروز TGJU';}else{ref=td[0].v;refTxt='اولین قیمت امروز';}}}
+   else{base=pre;ref=pre[pre.length-1].v;refTxt='بستهٔ دیروز';winLbl='جلسهٔ قبل';}}
+  else{const c=histCache['nk:'+it.nk];const pts=c?c.pts.slice(-30):[],pre=pts.filter(p=>p.t<day0);
+   if(pts.length<2||!pre.length)return null;
+   base=pts;ref=pre[pre.length-1].v;chgLbl='نسبت به دیروز';winLbl='۳۰ روز';refTxt='میانگین دیروز';}}
+ if(!(ref>0))return null;
+ const last=base[base.length-1].t;
+ const pts=base.concat(it.live.filter(p=>p.t>last&&p.t<now()-1000),[{t:now(),v:it.value}]);
+ const chg=(it.value/ref-1)*100,r=Number(chg.toFixed(2));
+ return {pts,ref,chg,dir:r>0?'up':r<0?'down':'flat',chgLbl,winLbl,refTxt};}
+function syncModel(k){const it=I[k];it.model=HERO.includes(k)?sparkModel(k):null;if(it.model)it.chg=it.model.chg;}
+function heroSpark(k){const m=I[k].model,e=cardEls[k];
+ if(!m){spark(e.spark,[]);return;}
+ spark(e.spark,m.pts.map(p=>p.v),dirCol(m.dir),m.ref);}
+function chgSuffix(k,it){if(it.chg==null)return '';const m=it.model;
+ if(m)return ' '+m.chgLbl+(m.winLbl?' · نمودار: '+m.winLbl:'');
+ return k==='xau'?' روزانه':' امروز';}
 function hmOf(t){return t?tzHM.format(new Date(t)):'---';}
 function staleTxt(it){return 'همهٔ منابع کهنه · آخرین: '+hmOf(newestAt(it)||it.staleAt);}
 /* a price string that changes length re-runs the font fit for that tile only */
@@ -1117,6 +1278,8 @@ function setPrice(e,it,fit){const p=fmt(it.value,it.dec),old=e.price.textContent
  if(old!=='---'&&it.prev!=null)flash(e.price,it.value>it.prev);e.price.textContent=p;
  if(fit&&old.length!==p.length&&typeof window.xFitPrice==='function')window.xFitPrice(e.price);}
 function renderHero(k,sparkToo){const it=I[k],e=cardEls[k];if(!e)return;
+ syncModel(k);const m=it.model,sk=m?m.dir+':'+m.ref+':'+m.chgLbl+':'+m.winLbl:'';if(e.sk!==sk){e.sk=sk;sparkToo=true;}
+ e.box.title=m?'خط‌چین نمودار: '+m.refTxt+' ('+fmt(m.ref,it.dec)+')':'';
  setPrice(e,it,true);
  fill(e.chg,chgNodes(it),chgSuffix(k,it));e.chg.className='x-chg '+chgCls(it);
  const r=it.src[it.via]||null;const bidask=k==='usdt'&&it.src.nobitex&&it.via==='nobitex'?it.src.nobitex:(k==='xau'&&r&&r.bid?r:null);
@@ -1214,13 +1377,14 @@ function drawChart(){
  const info=$('cInfo');clear(info);
  if(pts.length<2){if(chart){chart.destroy();chart=null;}
   info.appendChild(h('span',null,chartTf==='live'?'نمونه‌های زنده در حال جمع شدن…':((chartData&&chartData.note)||'نمونهٔ کافی در این بازه نیست')));return;}
+ if(!shown($('chartBox'))){whenShown($('chartBox'),drawChart);return;}
  let lo=Infinity,hi=-Infinity;for(const p of pts){lo=Math.min(lo,p.v);hi=Math.max(hi,p.v);}
  const pad=(hi-lo||hi*0.002||1)*0.12;
  const t0=pts[0].t,t1=pts[pts.length-1].t;cSpan=t1-t0;
- const up=pts[pts.length-1].v>=pts[0].v,col=up?'var(--chart-good)':'var(--chart-bad)';
- const ds={label:it.fa,data:pts.map(p=>({x:p.t,y:p.v})),fill:true,borderColor:col,backgroundColor:Hark.wash(col,0.2),borderWidth:2,pointRadius:0};
+ const r0=Number(((pts[pts.length-1].v/pts[0].v-1)*100).toFixed(2)),col=dirCol(r0>0?'up':r0<0?'down':'flat');
+ const ds={label:it.fa,data:pts.map(p=>({x:p.t,y:p.v})),fill:'start',borderColor:col,backgroundColor:grad(col),borderWidth:2,pointRadius:0};
  if(chart){chart.data.datasets=[ds];const sc=chart.options.scales;sc.x.min=t0;sc.x.max=t1||t0+1;sc.y.min=lo-pad;sc.y.max=hi+pad;chart.update('none');}
- else chart=new Chart($('chart'),{type:'line',data:{datasets:[ds]},options:{
+ else chart=new Chart($('chart'),{type:'line',data:{datasets:[ds]},options:{responsive:true,maintainAspectRatio:false,
   plugins:{legend:{display:false},datalabels:{display:false},tooltip:{callbacks:{title:a=>a.length?tzDT.format(new Date(a[0].parsed.x)):'',label:c=>fmt(c.parsed.y,I[chartK].dec)+' '+I[chartK].unit}}},
   scales:{x:{type:'linear',min:t0,max:t1||t0+1,ticks:{maxTicksLimit:innerWidth<430?3:4,maxRotation:0,autoSkipPadding:12,callback:v=>tfmt(v)}},y:{min:lo-pad,max:hi+pad,ticks:{maxTicksLimit:5,callback:v=>fmt(v,I[chartK].dec)}}},
   interaction:{mode:'index',intersect:false},animation:false}});
@@ -1256,12 +1420,16 @@ function renderAvg(){
    fill($(c[2]+'n'+i),s?fmt(s.n)+' روز'+(s.short?' (کوتاه‌تر از بازه)':'')+(s.ex?' · '+fmt(s.ex)+' روز پرت حذف شد':'')+(s.fl?' · '+fmt(s.fl)+' روز اخیر غیرعادی':''):'');});});
  fill($('avgSrc'),src18==='tgju'?'TGJU، روزانه':'دادهٔ ذخیره‌شدهٔ صفحه');}
 
-let bhK='g18',bhChart=null,bhFlag=[];
+/* two tabs, one chart each; a tab's chart is created (or resized) only while its panel is visible */
+let bhK='g18',histLoaded=false;const bhCharts={g18:null,emami:null},bhFlags={g18:[],emami:[]};
 function tint(token,a){return function(){const c=String(Hark.color(token)||'').match(/[\d.]+/g);return c?'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')':'transparent';};}
 const DASH=[[3,4],[8,4],[1,3]];
-function drawBh(){
- const a=bhK==='g18'?hist:emHist,name=bhK==='g18'?'طلای ۱۸ عیار':'سکه امامی',info=$('bhInfo');
- if(!a||a.length<2){if(bhChart){bhChart.destroy();bhChart=null;}fill(info,el('span',null,'تاریخچهٔ حباب '+name+' در دسترس نیست'));return;}
+function drawBh(k){k=k||bhK;const pan=$('pan-'+k);if(!pan||pan.hidden)return;
+ const a=k==='g18'?hist:emHist,name=k==='g18'?'طلای ۱۸ عیار':'سکه امامی',info=$('bhInfo-'+k),box=$('bhBox-'+k),empty=$('bhEmpty-'+k),cv=$('bhChart-'+k);
+ if(!a||a.length<2){if(bhCharts[k]){bhCharts[k].destroy();bhCharts[k]=null;}box.hidden=true;empty.hidden=false;
+  setText(empty,k==='emami'?(histLoaded?'دادهٔ تاریخچهٔ سکه در دسترس نیست':'در حال دریافت تاریخچهٔ سکه…'):'تاریخچهٔ حباب '+name+' در دسترس نیست');fill(info);return;}
+ box.hidden=false;empty.hidden=true;
+ if(!shown(box)){whenShown(box,function(){drawBh(k);});return;}
  const end=dayMs(a[a.length-1].d),pts=a.filter(p=>dayMs(p.d)>=end-182*864e5);
  const x0=dayMs(pts[0].d),x1=dayMs(pts[pts.length-1].d)||x0+1;
  const set=avgSet(a),m1=set[0]?set[0].m:null;
@@ -1269,7 +1437,7 @@ function drawBh(){
  /* recent days that look extreme are kept in the means and marked with a dot */
  const flagged=new Set(cleanHist(a).flag);
  const ds=[{label:'حباب '+name,data:pts.map(p=>({x:dayMs(p.d),y:p.v})),borderColor:'var(--chart-ink)',borderWidth:1.5,pointRadius:pts.map(p=>flagged.has(p)?4:0),fill:false}];
- bhFlag=pts.map(p=>flagged.has(p));
+ bhFlags[k]=pts.map(p=>flagged.has(p));
  if(m1!=null){
   ds.push({label:'',data:flat(m1-band),borderColor:'transparent',borderWidth:0,pointRadius:0,fill:false});
   ds.push({label:'',data:flat(m1+band),borderColor:'transparent',borderWidth:0,pointRadius:0,fill:'-1',backgroundColor:tint('var(--chart-ink)',0.08)});}
@@ -1278,22 +1446,32 @@ function drawBh(){
  set.forEach(s=>{if(s){lo=Math.min(lo,s.m);hi=Math.max(hi,s.m);}});
  if(m1!=null){lo=Math.min(lo,m1-band);hi=Math.max(hi,m1+band);}
  const pad=(hi-lo||1)*0.1,ymin=lo-pad,ymax=hi+pad;
- if(bhChart){bhChart.data.datasets=ds;const sc=bhChart.options.scales;sc.x.min=x0;sc.x.max=x1;sc.y.min=ymin;sc.y.max=ymax;bhChart.update('none');}
- else bhChart=new Chart($('bhChart'),{type:'line',data:{datasets:ds},options:{
+ const bc=bhCharts[k];
+ if(bc){bc.data.datasets=ds;const sc=bc.options.scales;sc.x.min=x0;sc.x.max=x1;sc.y.min=ymin;sc.y.max=ymax;bc.update('none');bc.resize();}
+ else bhCharts[k]=new Chart(cv,{type:'line',data:{datasets:ds},options:{responsive:true,maintainAspectRatio:false,
   plugins:{legend:{display:false},datalabels:{display:false},
-   tooltip:{filter:t=>t.datasetIndex===0,callbacks:{title:t=>t.length?tzD.format(new Date(t[0].parsed.x)):'',label:c=>'حباب '+pct(c.parsed.y,2)+(bhFlag[c.dataIndex]?' (غیرعادی، شمرده شد)':'')}}},
+   tooltip:{filter:t=>t.datasetIndex===0,callbacks:{title:t=>t.length?tzD.format(new Date(t[0].parsed.x)):'',label:c=>'حباب '+pct(c.parsed.y,2)+(bhFlags[k][c.dataIndex]?' (غیرعادی، شمرده شد)':'')}}},
   scales:{x:{type:'linear',min:x0,max:x1,ticks:{maxTicksLimit:innerWidth<430?3:5,maxRotation:0,autoSkipPadding:12,callback:v=>tzD.format(new Date(v))}},
    y:{min:ymin,max:ymax,ticks:{maxTicksLimit:5,callback:v=>pct(v,1)}}},
   interaction:{mode:'nearest',axis:'x',intersect:false},animation:false}});
- $('bhChart').setAttribute('aria-label','حباب '+name+' در '+fmt(pts.length)+' روز، از '+pct(lo+pad,1)+' تا '+pct(hi-pad,1)+(m1!=null?'؛ میانگین ۱ ماه '+pct(m1,2):''));
+ cv.setAttribute('aria-label','حباب '+name+' در '+fmt(pts.length)+' روز، از '+pct(lo+pad,1)+' تا '+pct(hi-pad,1)+(m1!=null?'؛ میانگین ۱ ماه '+pct(m1,2):''));
  const key=(k,t)=>h('span',{class:'x-key'},h('i',{'data-k':k,'aria-hidden':'true'}),...[].concat(t));
  const parts=[key('line',['حباب ',fmt(pts.length),' روز'])];
  set.forEach(function(s,i){if(s)parts.push(key('m'+i,['میانگین '+WINS[i].fa+' ',sg(s.m,2)]));});
  if(m1!=null)parts.push(key('band',['نوار ',ltr('±'+fmt(band,1)),' دور میانگین ۱ ماه']));
- parts.push(el('span',null,(bhK==='g18'?src18:srcEm)==='tgju'?'منبع: TGJU':'منبع: دادهٔ ذخیره‌شده'));
+ parts.push(el('span',null,(k==='g18'?src18:srcEm)==='tgju'?'منبع: TGJU':'منبع: دادهٔ ذخیره‌شده'));
  fill(info,parts);}
-(function(){const seg=$('bhTog');for(const b of seg.querySelectorAll('button'))b.addEventListener('click',function(){
- bhK=b.dataset.k;for(const x of seg.querySelectorAll('button'))x.setAttribute('aria-pressed',String(x===b));drawBh();});})();
+/* tabs: show the panel first, then create or resize its chart on the next frame, once it has a size */
+function selectBh(k,focus){bhK=k;
+ for(const b of $('bhTog').querySelectorAll('[role="tab"]')){const on=b.dataset.k===k;
+  b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on;if(on&&focus)b.focus();}
+ renderAvg();requestAnimationFrame(function(){drawBh(k);});}
+(function(){const seg=$('bhTog'),tabs=[...seg.querySelectorAll('[role="tab"]')];
+ tabs.forEach(function(b){b.addEventListener('click',function(){selectBh(b.dataset.k,false);});});
+ seg.addEventListener('keydown',function(e){const i=tabs.indexOf(document.activeElement);if(i<0)return;let j=-1;
+  /* right-to-left: ArrowLeft moves to the next tab */
+  if(e.key==='ArrowLeft')j=(i+1)%tabs.length;else if(e.key==='ArrowRight')j=(i-1+tabs.length)%tabs.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;
+  if(j<0)return;e.preventDefault();selectBh(tabs[j].dataset.k,true);});})();
 
 /* ---------- boot ---------- */
 buildHero();buildList($('goldList'),LIST);buildChartUi();renderDaily();
@@ -1305,6 +1483,13 @@ setInterval(()=>{if(!document.hidden)renderConn();},1000);
 setInterval(()=>{if(document.hidden)return;for(const k in I)recompute(k);for(const k in I)dirty.add(k);scheduleRender();},5000);
 startHub();
 loadChart();loadHistory();
+/* news.json: at load, every 60 minutes, and on return when the last fetch is over 60 minutes old */
+loadNews();setInterval(loadNews,3600e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&now()-newsAt>3600e3)loadNews();});
+/* ⓘ toggles: one delegated handler for the static and the rendered ones */
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('.x-ib'):null;if(!b)return;
+ const p=$(b.getAttribute('aria-controls'));if(!p)return;const open=b.getAttribute('aria-expanded')!=='true';
+ b.setAttribute('aria-expanded',String(open));p.hidden=!open;});
 setTimeout(async()=>{try{await xauBars('5m',300);}catch(e){}try{await xauBars('1h',180);}catch(e){}recompute('xau');renderAll(true);},800);
 setTimeout(loadIntra,1500);
 setTimeout(async()=>{for(const k of ['usd','usdt','g18']){try{await nkHistory(k);}catch(e){}}renderAll(true);},2500);
@@ -1315,16 +1500,31 @@ $('refresh').addEventListener('click',()=>{for(const id in S)S[id].next=0;tick(t
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){hiddenSince=now();setTimeout(()=>{if(document.hidden&&now()-hiddenSince>=60000)stopHub();},61000);renderConn();}
  else{for(const id in S)S[id].next=0;tick(true);if(!hub)startHub();renderAll(true);loadChart();if(now()-histAt>3600e3)loadHistory(true);}});
-/* theme-color follows the manual theme toggle (hark.js sets data-theme on <html>) */
-(function(){const metas=[...document.querySelectorAll('meta[name="theme-color"]')];const def={light:'#f5f5f7',dark:'#1d1d1f'};
+/* theme: one button cycles خودکار → روشن → تیره. "auto" removes data-theme and follows the system; the choice is kept
+   in localStorage ("hark-theme"). On any change (the button, or the system in auto) theme-color follows, and every
+   chart and sparkline is rebuilt with the new colours. This observer is created after hark-charts.js's own, so its
+   colour cache is already cleared when it runs. */
+(function(){const root=document.documentElement,btn=$('x-theme'),metas=[...document.querySelectorAll('meta[name="theme-color"]')];
+ const def={light:'#f5f5f7',dark:'#1d1d1f'},FA={auto:'خودکار',light:'روشن',dark:'تیره'},NEXT={auto:'light',light:'dark',dark:'auto'};
  const mq=window.matchMedia('(prefers-color-scheme: dark)');
- const sync=()=>requestAnimationFrame(()=>{const t=document.documentElement.getAttribute('data-theme');
-  const mode=t==='light'||t==='dark'?t:(mq.matches?'dark':'light');
-  let c=def[mode];try{const bg=getComputedStyle(document.body).backgroundColor;if(bg&&!/rgba\(0, 0, 0, 0\)|transparent/.test(bg))c=bg;}catch(e){}
-  if(t==='light'||t==='dark')metas.forEach(m=>m.setAttribute('content',c));
-  else metas.forEach(m=>m.setAttribute('content',def[/dark/.test(m.getAttribute('media')||'')?'dark':'light']));});
- new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
- if(mq.addEventListener)mq.addEventListener('change',sync);sync();})();
+ const mode=()=>{const t=root.getAttribute('data-theme');return t==='light'||t==='dark'?t:'auto';};
+ const label=()=>{const m=mode();setText($('themeTxt'),FA[m]);btn.setAttribute('aria-label','تم: '+FA[m]+'؛ برای تغییر بزنید');};
+ btn.addEventListener('click',()=>{const n=NEXT[mode()];
+  if(n==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',n);
+  try{localStorage.setItem('hark-theme',n);}catch(e){}label();});
+ let raf=0;
+ const redraw=()=>{for(const id in sparks){sparks[id].destroy();delete sparks[id];}
+  for(const k in bhCharts)if(bhCharts[k]){bhCharts[k].destroy();bhCharts[k]=null;}
+  if(chart){chart.destroy();chart=null;}
+  for(const k in cardEls)cardEls[k].sk=null;
+  renderAll(true);drawSparks();drawBh(bhK);drawChart();};
+ const sync=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const m=mode(),eff=m==='auto'?(mq.matches?'dark':'light'):m;
+  if(m==='auto')metas.forEach(x=>x.setAttribute('content',def[/dark/.test(x.getAttribute('media')||'')?'dark':'light']));
+  else metas.forEach(x=>x.setAttribute('content',def[eff]));
+  label();redraw();});};
+ new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-theme']});
+ if(mq.addEventListener)mq.addEventListener('change',sync);else if(mq.addListener)mq.addListener(sync);
+ label();})();
 window.addEventListener('online',()=>{for(const id in S)S[id].next=0;tick(true);});
 window.addEventListener('offline',renderConn);
 window.__gv2=()=>({inst:Object.fromEntries(Object.entries(I).map(([k,v])=>[k,{value:v.value,via:v.via,chg:v.chg}])),

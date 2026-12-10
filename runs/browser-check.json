@@ -1,0 +1,60 @@
+{
+  "iteration": 0,
+  "url": "https://hark-media-prod-euw1.s3.eu-west-1.amazonaws.com/sessions/630a3e5d-5f19-40f5-a467-a2e1393a69e7/artifacts/a4c8c742-098/website/index.html?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Checksum-Mode=ENABLED\u0026X-Amz-Credential=ASIAYDK6IPIWSNOLICXS%2F20261210%2Feu-west-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261210T165239Z\u0026X-Amz-Expires=900\u0026X-Amz-Security-Token=IQoJb3JpZ2luX2VjEEgaCWV1LXdlc3QtMSJHMEUCIQCeyzQxJbNf3kdHTfKkzIEq4yYrGZbFwVnXHpNh1TmfMwIgImobDVpILygS81AvA%2B86HFCQcqQCvO9WnF1xo1zw2OIq8wQIEBAAGgw1NTY5MzI4MjM1OTciDDtctyqkQUGCfAC%2FfirQBD0hQDz%2BonyonuN%2FThl2onlPAITHSKWq7JW2sxFtZyt605EP%2BqK7OTM8pgTtJj85DOAiVbN2VtJbXDlDDd6bnrMl2MRwtQ7rs0T1T8W9NkMTWw0v1NRDgPwDIW%2FccRcpNgksPYDlCy36ZSuw0MKCKycmlk0PAZagyL%2BM4HQGNy12neOpIv1a4RAvT8Ivkkkm3giF18R2sn7n3e4K%2B1HNJAd3h4fbt%2BsC%2BMAahdSC6z8Eugc48Q7dh%2BXKnQg4NVaTU6c%2Bay2ZShQXOrBW8s1oYXXXrhbSAXlHo2mABjJjet1YkTsn%2FTzCEw2VWbHoIWfQBSgGRCARXYevUb1Ne6AOER4%2FOONc1TtLUi%2B7rSQoZRIQrVoVloeDxtkHoAFBtVRm1mB8fL6101UdDU3XEOw4MQq%2Fqs09V4ChsZDJZHj5x0JdL6SF%2FnSF3g6naMzrM2T0Te6te3jxTzS%2BZoLGY4uC2oba0w5nrFgaZZTSgFg%2B3kJ%2FYJZq5WOz3IzcIXe%2B%2F%2BS%2Bz%2BbP9AiJ7zCk9jDv1%2BdVWOA1z7dwz3805aowf39NsqBAW7FjYs%2BRSycQ1Vq%2F%2BueAAYWyFdBKGvj6ASc7ebOrB1h0n28VjJ779LvxpjGB56wmEhh7%2BcRWJhpxFBlZnJLZ0N%2Fi7xJ%2BsK5%2BMCtEJCqCWci3VjD1uAHfXWcnWYvOv74G0J5kQYEFk3sqfjJqGxg2C9AuIVwq0VI1xYzmWbEHfALL4awWPlrlt487AV1pZj94iMslL9gGJip6R9t%2Ff42iUha1wuYX4Up1%2FMnQiMAoMiAwiJnr2AY6mAEIXaiOx7H3a5fn67HKoyO5j8pq%2BCKZKbAd74HLzt%2BEHis9xvWeWpFjJzPYJEJEucpsgbWTj%2FSip1n%2FWNQyOuQWzV1h8bleUpeKzZFsNU6NvMMdtT1HrnnvaG2%2F0AUF7vBRpHHa%2BT0AYmIGj7yfW%2F0xiXMw%2BDS%2FZ7ujfawigTWkILoACnAwrjyFyL4LIg2ZIC6A%2Ba5iYMlxPQ%3D%3D\u0026X-Amz-SignedHeaders=host\u0026x-id=GetObject\u0026X-Amz-Signature=7df0df7226c44576eabce8cb362ba7ebbea5dff9ed11a6365cc33b2945088645",
+  "viewports": [
+    {
+      "width": 375,
+      "height": 667,
+      "network_failed": [
+        "403 https://hark-media-prod-euw1.s3.eu-west-1.amazonaws.com/sessions/630a3e5d-5f19-40f5-a467-a2e1393a69e7/artifacts/a4c8c742-098/website/news.json?t=1796921562546"
+      ],
+      "tiny_tap_targets": [
+        {
+          "selector": "section.x-card \u003e div.x-h \u003e h2 \u003e button.x-ib",
+          "text": "ⓘ",
+          "width": 26,
+          "height": 26
+        },
+        {
+          "selector": "section.x-card \u003e div.x-h \u003e h2 \u003e button.x-ib",
+          "text": "ⓘ",
+          "width": 26,
+          "height": 26
+        },
+        {
+          "selector": "div.x-lvs \u003e div.x-lvb \u003e div.x-lvb__h \u003e button.x-ib",
+          "text": "ⓘ",
+          "width": 26,
+          "height": 26
+        },
+        {
+          "selector": "div.x-lvs \u003e div.x-lvb \u003e p.x-lvb__note \u003e button.x-ib",
+          "text": "ⓘ",
+          "width": 26,
+          "height": 26
+        },
+        {
+          "selector": "li \u003e div.x-strat \u003e p \u003e button.x-ib",
+          "text": "ⓘ",
+          "width": 26,
+          "height": 26
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "buttons_skipped": true,
+      "network_failed": [
+        "403 https://hark-media-prod-euw1.s3.eu-west-1.amazonaws.com/sessions/630a3e5d-5f19-40f5-a467-a2e1393a69e7/artifacts/a4c8c742-098/website/news.json?t=1796921562585"
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "network_failed": [
+        "403 https://hark-media-prod-euw1.s3.eu-west-1.amazonaws.com/sessions/630a3e5d-5f19-40f5-a467-a2e1393a69e7/artifacts/a4c8c742-098/website/news.json?t=1796921562447"
+      ]
+    }
+  ]
+}
