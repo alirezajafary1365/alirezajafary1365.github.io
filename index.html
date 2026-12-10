@@ -1538,7 +1538,7 @@ window.__gv2=()=>({inst:Object.fromEntries(Object.entries(I).map(([k,v])=>[k,{va
       /* Shrink each big live price to fit its tile, never below 20px: all tiles after fonts load and when the width changes;
          one tile when its price string changes length (called from the live renderer as xFitPrice). */
       (function () {
-        var MAX = 28, MIN = 20, hero = document.getElementById("hero");
+        var MAX = 28, MIN = 13, hero = document.getElementById("hero");
         if (!hero) return;
         var raf = 0, lastW = -1, queued = [];
         function fitOne(b) {
