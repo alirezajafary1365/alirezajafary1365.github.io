@@ -457,7 +457,7 @@
 
         <section class="x-card" id="demo" aria-label="دموی معاملات فرضی">
           <div class="x-h"><h2>دموی معاملات فرضی <button class="x-ib" type="button" aria-expanded="false" aria-controls="exp-demo" aria-label="توضیح دمو">ⓘ</button></h2><small class="x-num" id="dmUpd"></small></div>
-          <div class="x-exp" id="exp-demo" hidden><p>۱۰۰ میلیون تومان (یک میلیارد ریال) سرمایهٔ فرضی برای هر سناریو، دو ماه از ۲۳ آذر ۱۴۰۵. هر روز کاری ساعت ۱۱:۳۰ تهران، AI سیگنال‌های داخلی و خارجی را جمع می‌کند، هر سیگنال با اثر موقعیت‌های مشابه گذشته وزن می‌گیرد و تصمیم با قیمت همان لحظه ثبت و قفل می‌شود؛ هیچ تصمیمی بعداً عوض نمی‌شود. هر سناریو حداکثر یک جابه‌جایی در روز. اگر داده بیش از ۳ ساعت کهنه باشد، آن روز معامله نمی‌شود.</p><ul class="dm-costs" id="dmCosts"></ul></div>
+          <div class="x-exp" id="exp-demo" hidden><p>یک میلیارد تومان (۱۰ میلیارد ریال) سرمایهٔ فرضی برای هر سناریو، دو ماه از ۲۳ آذر ۱۴۰۵. هر روز کاری ساعت ۱۱:۳۰ تهران، AI سیگنال‌های داخلی و خارجی را جمع می‌کند، هر سیگنال با اثر موقعیت‌های مشابه گذشته وزن می‌گیرد و تصمیم با قیمت همان لحظه ثبت و قفل می‌شود؛ هیچ تصمیمی بعداً عوض نمی‌شود. هر سناریو حداکثر یک جابه‌جایی در روز. اگر داده بیش از ۳ ساعت کهنه باشد، آن روز معامله نمی‌شود.</p><ul class="dm-costs" id="dmCosts"></ul></div>
           <p class="dm-wait" id="dmWait">دمو از دوشنبه ۲۳ آذر ۱۴۰۵ ساعت ۱۱:۳۰ تهران شروع می‌شود.</p>
           <div id="dmBody" hidden>
             <div class="x-segs" id="dmTabs" role="group" aria-label="سناریو">
@@ -1672,7 +1672,7 @@ window.__gv2=()=>({inst:Object.fromEntries(Object.entries(I).map(([k,v])=>[k,{va
       const bl=$('dmBench');bl.textContent='';
       bl.appendChild(li([document.createTextNode('همین سناریو'),colored(p.value,p.ret)]));
       ['usd','g18','etf','coin','rial'].forEach(a=>{const b=S.bench[a];if(!b)return;
-       const lab=a==='rial'?'ریال در سپردهٔ ۵٪':'فقط '+(a==='etf'&&b.sym?'صندوق '+b.sym:a==='coin'?'سکه (کسری، فرضی)':FA[a])+(b.price_change!=null?' (قیمت '+pct(b.price_change)+')':'');
+       const lab=a==='rial'?'ریال در سپردهٔ ۵٪':'فقط '+(a==='etf'&&b.sym?'صندوق '+b.sym:a==='coin'?'سکه امامی (سکهٔ کامل، باقی در سپرده)':FA[a])+(b.price_change!=null?' (قیمت '+pct(b.price_change)+')':'');
        bl.appendChild(li([lab,colored(b.value,b.ret)]));});
       $('dmRule').textContent=(S.rules||{})[K]||'';
       const tl=$('dmTrades');tl.textContent='';const tr=(p.trades||[]).slice(-8).reverse();
@@ -1687,7 +1687,7 @@ window.__gv2=()=>({inst:Object.fromEntries(Object.entries(I).map(([k,v])=>[k,{va
       const L=sg.list.slice().sort((a,b)=>Math.max(b.weight.g18,b.weight.usd)-Math.max(a.weight.g18,a.weight.usd));
       L.forEach(x=>{const r=document.createElement('span');r.className='dm-imp';r.textContent='اثر بر طلا '+pct(x.impact.g18)+'   اثر بر دلار '+pct(x.impact.usd);
        const n=Math.max(x.n.g18||0,x.n.usd||0);
-       box.appendChild(li([x.cat_fa+' · '+x.title,r],'وزن طلا '+nf(x.weight.g18,2)+'، دلار '+nf(x.weight.usd,2)+' · '+(n>=3?nf(n)+' موقعیت مشابه در گذشته':'بدون نمونهٔ تاریخی کافی؛ وزن کم')+(x.analog_note?' ('+x.analog_note+')':'')));});
+       box.appendChild(li([x.cat_fa+(x.cred_fa?' ('+x.cred_fa+')':'')+' · '+x.title,r],'وزن طلا '+nf(x.weight.g18,2)+'، دلار '+nf(x.weight.usd,2)+' · '+(n>=3?nf(n)+' موقعیت مشابه در گذشته':'بدون نمونهٔ تاریخی کافی؛ وزن کم')+(x.analog_note?' ('+x.analog_note+')':'')));});
       const D=S.decisions||[];if(D.length){const l=D[D.length-1];$('dmChain').textContent='دفتر تصمیم‌ها: '+nf(D.length)+' ردیف ثبت‌شده و قفل؛ هر ردیف به ردیف قبلی زنجیر شده و هر تغییر بعدی شناسایی می‌شود. کد آخرین ثبت: '+l.hash.slice(0,12)+' · '+l.date+' '+l.time;}}
      function funds(){const F=S.funds||[];if(!F.length)return;const fr=$('fundRows');fr.textContent='';
       F.slice().sort((a,b)=>a.bubble-b.bubble).forEach((f,i)=>{const l=document.createElement('li'),bx=document.createElement('div');bx.className='x-fund'+(i===0?' is-low':'');
