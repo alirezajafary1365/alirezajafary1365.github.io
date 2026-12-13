@@ -333,6 +333,10 @@
       .dm-rule, .dm-ai p, #dmAi { font-size: 13px; line-height: 1.8; margin: 0; }
       .dm-costs { margin: 6px 0 0; padding-inline-start: 18px; font-size: 12px; line-height: 1.7; }
       .dm-q { width: 100%; box-sizing: border-box; border: 1px solid var(--stroke-primary); border-radius: var(--r-s); background: none; color: var(--text-primary); font: var(--type-body); padding: 8px; resize: vertical; }
+      .dm-sigl > li { font-size: 13px; line-height: 1.7; }
+      .dm-sigl > li > span { display: block; }
+      .dm-sigl > li > span.dm-imp { font-weight: 600; direction: rtl; unicode-bidi: plaintext; white-space: pre; }
+      .dm-sigl > li > small { display: block; color: var(--text-secondary); }
       .dm-pair { display: inline-flex; gap: 10px; direction: rtl; }
       .dm-pair > span:last-child { min-width: 58px; text-align: end; }
       .dm-ask { margin-top: 6px; width: 100%; min-height: var(--tap); }
@@ -453,7 +457,7 @@
 
         <section class="x-card" id="demo" aria-label="دموی معاملات فرضی">
           <div class="x-h"><h2>دموی معاملات فرضی <button class="x-ib" type="button" aria-expanded="false" aria-controls="exp-demo" aria-label="توضیح دمو">ⓘ</button></h2><small class="x-num" id="dmUpd"></small></div>
-          <div class="x-exp" id="exp-demo" hidden><p>۱۰۰ میلیون تومان (یک میلیارد ریال) سرمایهٔ فرضی، دو ماه از ۲۳ آذر ۱۴۰۵. هر روز کاری حدود ساعت ۱۱:۳۰ تهران با قیمت واقعی TGJU تصمیم گرفته می‌شود؛ هر سناریو حداکثر یک جابه‌جایی در روز. اگر داده بیش از ۳ ساعت کهنه باشد، آن روز معامله نمی‌شود. جمعه‌ها بازار تعطیل است.</p><ul class="dm-costs" id="dmCosts"></ul></div>
+          <div class="x-exp" id="exp-demo" hidden><p>۱۰۰ میلیون تومان (یک میلیارد ریال) سرمایهٔ فرضی برای هر سناریو، دو ماه از ۲۳ آذر ۱۴۰۵. هر روز کاری ساعت ۱۱:۳۰ تهران، AI سیگنال‌های داخلی و خارجی را جمع می‌کند، هر سیگنال با اثر موقعیت‌های مشابه گذشته وزن می‌گیرد و تصمیم با قیمت همان لحظه ثبت و قفل می‌شود؛ هیچ تصمیمی بعداً عوض نمی‌شود. هر سناریو حداکثر یک جابه‌جایی در روز. اگر داده بیش از ۳ ساعت کهنه باشد، آن روز معامله نمی‌شود.</p><ul class="dm-costs" id="dmCosts"></ul></div>
           <p class="dm-wait" id="dmWait">دمو از دوشنبه ۲۳ آذر ۱۴۰۵ ساعت ۱۱:۳۰ تهران شروع می‌شود.</p>
           <div id="dmBody" hidden>
             <div class="x-segs" id="dmTabs" role="group" aria-label="سناریو">
@@ -469,6 +473,10 @@
             <p class="fineprint dm-cap" id="dmCap">خط پر: این سبد · خط‌چین سبز: نگهداری دلار · خط‌چین زرد: نگهداری طلای ۱۸</p>
             <h3 class="dm-h3">اگر از روز اول فقط یک دارایی نگه داشته بودید</h3>
             <ul class="x-rows dm-bench" id="dmBench"></ul>
+            <div id="dmSigBox" hidden><h3 class="dm-h3">سیگنال‌های امروز و وزنشان</h3>
+            <p class="dm-rule" id="dmExp"></p>
+            <ul class="x-rows dm-sigl" id="dmSig"></ul>
+            <p class="fineprint" id="dmChain"></p></div>
             <h3 class="dm-h3">استراتژی این سناریو</h3>
             <p class="dm-rule" id="dmRule"></p>
             <h3 class="dm-h3">آخرین معاملات</h3>
@@ -1635,8 +1643,8 @@ window.__gv2=()=>({inst:Object.fromEntries(Object.entries(I).map(([k,v])=>[k,{va
     (function(){
      const $=id=>document.getElementById(id);
      const URL_=/github\.io$/.test(location.hostname)?'paper.json':'https://alirezajafary1365.github.io/paper.json';
-     const FA={g18:'طلای ۱۸',coin:'سکه امامی',usd:'دلار',rial:'ریال'},UNIT={g18:'گرم',coin:'سکه',usd:'دلار'};
-     const COL={g18:'#f5c451',coin:'#d98c2b',usd:'#3ddc97',rial:'#8e8e93'};
+     const FA={g18:'طلای ۱۸',coin:'سکه امامی',usd:'دلار',etf:'صندوق طلا',rial:'ریال',gold:'طلا'},UNIT={g18:'گرم',coin:'سکه',usd:'دلار',etf:'واحد'};
+     const COL={g18:'#f5c451',etf:'#c08a1e',coin:'#d98c2b',usd:'#3ddc97',rial:'#8e8e93'};
      const nf=(v,d)=>Number(v).toLocaleString('fa-IR',{maximumFractionDigits:d||0});
      const T=r=>nf(Math.round(r/10));
      const pct=x=>'\u2066'+(x>0?'+':x<0?'−':'')+nf(Math.abs(x*100),2)+'٪\u2069';
@@ -1649,7 +1657,7 @@ window.__gv2=()=>({inst:Object.fromEntries(Object.entries(I).map(([k,v])=>[k,{va
       if(!S)return;$('dmWait').hidden=true;$('dmBody').hidden=false;
       const up=S.updated?new Date(S.updated):null;
       $('dmUpd').textContent='روز '+nf(S.day_no||0)+(up?' · '+up.toLocaleString('fa-IR',{timeZone:'Asia/Tehran',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'');
-      const cs=$('dmCosts');cs.textContent='';Object.keys(S.costs||{}).forEach(a=>cs.appendChild(Object.assign(document.createElement('li'),{textContent:S.costs[a].desc})));
+      const cs=$('dmCosts');cs.textContent='';Object.keys(S.costs||{}).forEach(a=>{const c=S.costs[a];cs.appendChild(Object.assign(document.createElement('li'),{textContent:typeof c==='string'?c:c.desc}));});if(S.coin_note)cs.appendChild(Object.assign(document.createElement('li'),{textContent:S.coin_note}));if(S.method)cs.appendChild(Object.assign(document.createElement('li'),{textContent:'روش: '+S.method}));
       cs.appendChild(Object.assign(document.createElement('li'),{textContent:'ریال: سپردهٔ کوتاه‌مدت عادی با سود '+nf((S.rial_rate||0)*100)+'٪ سالانه (سقف مصوب)، روزشمار.'}));
       cs.appendChild(Object.assign(document.createElement('li'),{textContent:S.tax_note||''}));
       document.querySelectorAll('#dmTabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===K)));
@@ -1658,20 +1666,29 @@ window.__gv2=()=>({inst:Object.fromEntries(Object.entries(I).map(([k,v])=>[k,{va
       const days=S.day_no||0,cost=st.fees+st.storage;
       $('dmSum').textContent='پس از '+nf(days)+' روز معاملاتی: '+nf(st.swaps)+' معامله ('+nf(st.n_legs)+' خرید یا فروش، شامل تشکیل سبد)، کارمزد '+T(st.fees)+' تومان، انبارداری '+T(st.storage)+' تومان، مالیات '+T(st.tax||0)+' تومان، سود سپرده '+T(st.interest)+' تومان؛ جمع هزینه‌ها '+T(cost)+' تومان.'+(S.last_skip?' امروز معامله نشد: '+S.last_skip.reason+'.':'');
       const bar=$('dmBar');bar.textContent='';const lg=$('dmLeg');lg.textContent='';
-      ['g18','coin','usd','rial'].forEach(a=>{const w=(p.weights||{})[a]||0;if(w<=0.0005)return;const i=document.createElement('i');i.style.width=(w*100)+'%';i.style.background=COL[a];bar.appendChild(i);
-       const q=a==='rial'?'':' · '+nf(p.qty[a],a==='g18'?3:0)+' '+UNIT[a];const l=document.createElement('li');const d=document.createElement('i');d.style.background=COL[a];l.appendChild(d);l.appendChild(document.createTextNode(FA[a]+' '+nf(w*100,1)+'٪'+q));lg.appendChild(l);});
+      ['g18','etf','coin','usd','rial'].forEach(a=>{const w=(p.weights||{})[a]||0;if(w<=0.0005)return;const i=document.createElement('i');i.style.width=(w*100)+'%';i.style.background=COL[a];bar.appendChild(i);
+       const q=a==='rial'?'':a==='etf'?' · '+Object.keys(p.etf||{}).map(k=>k+' '+nf(p.etf[k])+' واحد').join('، '):' · '+nf(p.qty[a],a==='g18'?3:0)+' '+UNIT[a];const l=document.createElement('li');const d=document.createElement('i');d.style.background=COL[a];l.appendChild(d);l.appendChild(document.createTextNode(FA[a]+' '+nf(w*100,1)+'٪'+q));lg.appendChild(l);});
       chart(p);
       const bl=$('dmBench');bl.textContent='';
       bl.appendChild(li([document.createTextNode('همین سناریو'),colored(p.value,p.ret)]));
-      ['usd','g18','coin','rial'].forEach(a=>{const b=S.bench[a];if(!b)return;
-       const lab=a==='rial'?'ریال در سپردهٔ ۵٪':'فقط '+FA[a]+(b.price_change!=null?' (قیمت '+pct(b.price_change)+')':'');
+      ['usd','g18','etf','coin','rial'].forEach(a=>{const b=S.bench[a];if(!b)return;
+       const lab=a==='rial'?'ریال در سپردهٔ ۵٪':'فقط '+(a==='etf'&&b.sym?'صندوق '+b.sym:a==='coin'?'سکه (کسری، فرضی)':FA[a])+(b.price_change!=null?' (قیمت '+pct(b.price_change)+')':'');
        bl.appendChild(li([lab,colored(b.value,b.ret)]));});
       $('dmRule').textContent=(S.rules||{})[K]||'';
       const tl=$('dmTrades');tl.textContent='';const tr=(p.trades||[]).slice(-8).reverse();
       if(!tr.length)tl.appendChild(li(['هنوز معامله‌ای نشده','']));
-      tr.forEach(t=>tl.appendChild(li([fdate(t.date)+' · '+(t.side==='buy'?'خرید ':'فروش ')+nf(t.qty,t.asset==='g18'?3:0)+' '+UNIT[t.asset]+' '+FA[t.asset],T(t.gross)+' ت'],'کارمزد '+T(t.fee)+' تومان · '+t.why)));
+      tr.forEach(t=>tl.appendChild(li([fdate(t.date)+' · '+(t.side==='buy'?'خرید ':'فروش ')+nf(t.qty,t.asset==='g18'?3:0)+' '+UNIT[t.asset]+' '+(t.sym?'صندوق '+t.sym:FA[t.asset]),T(t.gross)+' ت'],'کارمزد '+T(t.fee)+' تومان · '+t.why)));
+      sigs();
       if(S.ai_note&&S.ai_note.text){$('dmAiBox').hidden=false;$('dmAi').textContent=S.ai_note.text;$('dmAiDate').textContent=fdate(S.ai_note.date);}
      }
+     function sigs(){const sg=S.signals;const box=$('dmSig');box.textContent='';if(!sg||!sg.list){$('dmSigBox').hidden=true;return;}$('dmSigBox').hidden=false;
+      const E=sg.expected||{},B=sg.baseline||{},G=(sg.expected_sleeve||{}).gold;
+      $('dmExp').textContent='بازده مورد انتظار ۵ روز آینده: طلا '+pct(G!=null?G:E.g18)+' (روند عادی '+pct(B.g18||0)+')، دلار '+pct(E.usd||0)+' (روند عادی '+pct(B.usd||0)+')، ریال در سپرده '+pct((S.rial_rate||0)*7/365)+'. سهم سیگنال‌های سیاسی از کل وزن: '+nf((sg.political_share||0)*100,0)+'٪.'+(sg.notes?' '+sg.notes+'.':'');
+      const L=sg.list.slice().sort((a,b)=>Math.max(b.weight.g18,b.weight.usd)-Math.max(a.weight.g18,a.weight.usd));
+      L.forEach(x=>{const r=document.createElement('span');r.className='dm-imp';r.textContent='اثر بر طلا '+pct(x.impact.g18)+'   اثر بر دلار '+pct(x.impact.usd);
+       const n=Math.max(x.n.g18||0,x.n.usd||0);
+       box.appendChild(li([x.cat_fa+' · '+x.title,r],'وزن طلا '+nf(x.weight.g18,2)+'، دلار '+nf(x.weight.usd,2)+' · '+(n>=3?nf(n)+' موقعیت مشابه در گذشته':'بدون نمونهٔ تاریخی کافی؛ وزن کم')+(x.analog_note?' ('+x.analog_note+')':'')));});
+      const D=S.decisions||[];if(D.length){const l=D[D.length-1];$('dmChain').textContent='دفتر تصمیم‌ها: '+nf(D.length)+' ردیف ثبت‌شده و قفل؛ هر ردیف به ردیف قبلی زنجیر شده و هر تغییر بعدی شناسایی می‌شود. کد آخرین ثبت: '+l.hash.slice(0,12)+' · '+l.date+' '+l.time;}}
      function chart(p){const svg=$('dmChart');svg.textContent='';const h=p.history||[],bh=S.bench_hist||[];if(h.length<2){svg.style.display='none';$('dmCap').hidden=true;return;}svg.style.display='';$('dmCap').hidden=false;
       const vs=h.map(x=>x.v).concat(bh.map(x=>x.usd),bh.map(x=>x.g18));const lo=Math.min(...vs),hi=Math.max(...vs),rg=(hi-lo)||1;
       const line=(arr,c,dash)=>{const pl=document.createElementNS('http://www.w3.org/2000/svg','polyline');pl.setAttribute('points',arr.map((v,i)=>(300-i*300/(arr.length-1)).toFixed(1)+','+(86-(v-lo)/rg*82).toFixed(1)).join(' '));pl.setAttribute('fill','none');pl.setAttribute('stroke',c);pl.setAttribute('stroke-width','2');pl.setAttribute('vector-effect','non-scaling-stroke');if(dash)pl.setAttribute('stroke-dasharray','4 3');svg.appendChild(pl);};
