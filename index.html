@@ -1678,7 +1678,7 @@ window.__gv2=()=>({inst:Object.fromEntries(Object.entries(I).map(([k,v])=>[k,{va
       const tl=$('dmTrades');tl.textContent='';const tr=(p.trades||[]).slice(-8).reverse();
       if(!tr.length)tl.appendChild(li(['هنوز معامله‌ای نشده','']));
       tr.forEach(t=>tl.appendChild(li([fdate(t.date)+' · '+(t.side==='buy'?'خرید ':'فروش ')+nf(t.qty,t.asset==='g18'?3:0)+' '+UNIT[t.asset]+' '+(t.sym?'صندوق '+t.sym:FA[t.asset]),T(t.gross)+' ت'],'کارمزد '+T(t.fee)+' تومان · '+t.why)));
-      sigs();
+      sigs();funds();
       if(S.ai_note&&S.ai_note.text){$('dmAiBox').hidden=false;$('dmAi').textContent=S.ai_note.text;$('dmAiDate').textContent=fdate(S.ai_note.date);}
      }
      function sigs(){const sg=S.signals;const box=$('dmSig');box.textContent='';if(!sg||!sg.list){$('dmSigBox').hidden=true;return;}$('dmSigBox').hidden=false;
@@ -1689,6 +1689,11 @@ window.__gv2=()=>({inst:Object.fromEntries(Object.entries(I).map(([k,v])=>[k,{va
        const n=Math.max(x.n.g18||0,x.n.usd||0);
        box.appendChild(li([x.cat_fa+' · '+x.title,r],'وزن طلا '+nf(x.weight.g18,2)+'، دلار '+nf(x.weight.usd,2)+' · '+(n>=3?nf(n)+' موقعیت مشابه در گذشته':'بدون نمونهٔ تاریخی کافی؛ وزن کم')+(x.analog_note?' ('+x.analog_note+')':'')));});
       const D=S.decisions||[];if(D.length){const l=D[D.length-1];$('dmChain').textContent='دفتر تصمیم‌ها: '+nf(D.length)+' ردیف ثبت‌شده و قفل؛ هر ردیف به ردیف قبلی زنجیر شده و هر تغییر بعدی شناسایی می‌شود. کد آخرین ثبت: '+l.hash.slice(0,12)+' · '+l.date+' '+l.time;}}
+     function funds(){const F=S.funds||[];if(!F.length)return;const fr=$('fundRows');fr.textContent='';
+      F.slice().sort((a,b)=>a.bubble-b.bubble).forEach((f,i)=>{const l=document.createElement('li'),bx=document.createElement('div');bx.className='x-fund'+(i===0?' is-low':'');
+       const nm=document.createElement('span');nm.textContent=f.sym+' · قیمت '+nf(f.last)+' · NAV '+nf(f.nav);const v=document.createElement('b');v.className='x-num';v.textContent=pct(f.bubble);v.style.color=col(f.bubble);
+       bx.appendChild(nm);bx.appendChild(v);l.appendChild(bx);fr.appendChild(l);});
+      const d=String(F[0].date||''),t=String(F[0].time||'').padStart(6,'0');$('fundAsOf').textContent='حباب · TSETMC '+(d.length===8?d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6):d)+' '+t.slice(0,2)+':'+t.slice(2,4);}
      function chart(p){const svg=$('dmChart');svg.textContent='';const h=p.history||[],bh=S.bench_hist||[];if(h.length<2){svg.style.display='none';$('dmCap').hidden=true;return;}svg.style.display='';$('dmCap').hidden=false;
       const vs=h.map(x=>x.v).concat(bh.map(x=>x.usd),bh.map(x=>x.g18));const lo=Math.min(...vs),hi=Math.max(...vs),rg=(hi-lo)||1;
       const line=(arr,c,dash)=>{const pl=document.createElementNS('http://www.w3.org/2000/svg','polyline');pl.setAttribute('points',arr.map((v,i)=>(300-i*300/(arr.length-1)).toFixed(1)+','+(86-(v-lo)/rg*82).toFixed(1)).join(' '));pl.setAttribute('fill','none');pl.setAttribute('stroke',c);pl.setAttribute('stroke-width','2');pl.setAttribute('vector-effect','non-scaling-stroke');if(dash)pl.setAttribute('stroke-dasharray','4 3');svg.appendChild(pl);};
