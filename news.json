@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-16T12:20:00+03:30",
+  "updated": "2026-12-16T13:20:00+03:30",
   "items": [
     {
-      "title": "طلا با انتظار افزایش بیشتر نرخ بهرهٔ فدرال رزرو به ۳٬۶۸۶ دلار افت کرد؛ احتمال افزایش ژانویه ۸۲ درصد",
-      "summary": "انس چهارشنبه ۰.۵ درصد کاهش یافت، دلار نزدیک بالاترین سطح ۲۱ ماه اخیر ماند و ابزار FedWatch احتمال افزایش نرخ در ژانویه را ۸۲ درصد نشان می‌دهد.",
+      "title": "طلا با قدرت دلار و انتظار افزایش نرخ فدرال رزرو به ۳٬۶۷۱ دلار رسید؛ احتمال افزایش ژانویه ۸۱ درصد",
+      "summary": "انس ۰.۹ درصد افت کرد؛ PPI آمریکا ماهانه کاهش یافت اما تورم خدمات بالا ماند و دلار نزدیک بالاترین سطح ۲۱ ماه است.",
       "priority": 5,
-      "time": "2026-12-16T05:34:00+03:30",
-      "source": "Reuters (ETCFO)",
-      "url": "https://cfo.economictimes.indiatimes.com/news/gold-eases-on-prospects-of-further-fed-rate-hikes/136775889",
+      "time": "2026-12-16T12:06:00+03:30",
+      "source": "Reuters / Business Times",
+      "url": "https://www.businesstimes.com.sg/companies-markets/energy-commodities/gold-falls-firm-dollar-sticky-inflation-keeps-fed-hikes-focus",
       "impact": {
         "ounce": "down",
         "usd_irr": "up",
